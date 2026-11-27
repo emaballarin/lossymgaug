@@ -4,146 +4,146 @@
 
 ### scale 0.5
 
-| method | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
-|---|---|---|---|---|---|---|---|---|---|
-| LS + bicubic, clip (default) | 30.11 | exact | exact | 0.997 | 0.819 | 0.231 | 0.74% | 6.3% | 11.1% |
-| LS + bicubic, exact | 30.19 | exact | exact | 1.000 | 0.851 | 0.240 | 0.94% | 11.1% | 11.1% |
-| LS + bicubic, clip, smoothing 0.5 | 29.51 | 38.7 | 40.7 | 0.987 | 0.490 | 0.105 | 0.13% | 4.9% | 7.4% |
-| LS + bicubic, clip, smoothing 2 | 27.21 | 34.9 | 35.7 | 0.959 | 0.170 | 0.026 | 0.00% | 0.2% | 0.2% |
-| LS + bilinear, clip | 29.61 | exact | exact | 0.987 | 0.725 | 0.204 | 0.29% | 0.0% | 11.1% |
-| LS + bilinear, exact | 30.19 | exact | exact | 1.000 | 0.851 | 0.240 | 0.94% | 11.1% | 11.1% |
-| LS + nearest-exact | 27.30 | exact | exact | 0.987 | 0.523 | 1.384 | 0.00% | 0.0% | 0.0% |
-| bicubic-aa ↓ bicubic ↑ | 29.16 | 38.5 | 40.7 | 0.995 | 0.411 | 0.066 | 0.20% | 7.6% | 7.6% |
-| bilinear-aa ↓ bilinear ↑ | 27.01 | 33.5 | 36.2 | 0.963 | 0.138 | 0.018 | 0.00% | 0.0% | 0.0% |
-| area ↓ nearest-exact ↑ | 27.30 | exact | exact | 0.987 | 0.523 | 1.384 | 0.00% | 0.0% | 0.0% |
-| nearest ↓ nearest ↑ | 24.24 | exact | exact | 0.994 | 0.872 | 2.039 | 0.00% | 0.0% | 0.0% |
-| nearest ↓ bilinear ↑ | 26.10 | 28.9 | 31.7 | 0.981 | 0.406 | 0.097 | 0.00% | 0.0% | 0.0% |
+| method                            | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
+| --------------------------------- | --------------------- | ---------------- | ---------------- | ------------- | ------------- | -------- | ------- | ------------------ | ---------------------- |
+| LS + bicubic, clip (default)      | 30.11                 | exact            | exact            | 0.997         | 0.819         | 0.231    | 0.74%   | 6.3%               | 11.1%                  |
+| LS + bicubic, exact               | 30.19                 | exact            | exact            | 1.000         | 0.851         | 0.240    | 0.94%   | 11.1%              | 11.1%                  |
+| LS + bicubic, clip, smoothing 0.5 | 29.51                 | 38.7             | 40.7             | 0.987         | 0.490         | 0.105    | 0.13%   | 4.9%               | 7.4%                   |
+| LS + bicubic, clip, smoothing 2   | 27.21                 | 34.9             | 35.7             | 0.959         | 0.170         | 0.026    | 0.00%   | 0.2%               | 0.2%                   |
+| LS + bilinear, clip               | 29.61                 | exact            | exact            | 0.987         | 0.725         | 0.204    | 0.29%   | 0.0%               | 11.1%                  |
+| LS + bilinear, exact              | 30.19                 | exact            | exact            | 1.000         | 0.851         | 0.240    | 0.94%   | 11.1%              | 11.1%                  |
+| LS + nearest-exact                | 27.30                 | exact            | exact            | 0.987         | 0.523         | 1.384    | 0.00%   | 0.0%               | 0.0%                   |
+| bicubic-aa ↓ bicubic ↑            | 29.16                 | 38.5             | 40.7             | 0.995         | 0.411         | 0.066    | 0.20%   | 7.6%               | 7.6%                   |
+| bilinear-aa ↓ bilinear ↑          | 27.01                 | 33.5             | 36.2             | 0.963         | 0.138         | 0.018    | 0.00%   | 0.0%               | 0.0%                   |
+| area ↓ nearest-exact ↑            | 27.30                 | exact            | exact            | 0.987         | 0.523         | 1.384    | 0.00%   | 0.0%               | 0.0%                   |
+| nearest ↓ nearest ↑               | 24.24                 | exact            | exact            | 0.994         | 0.872         | 2.039    | 0.00%   | 0.0%               | 0.0%                   |
+| nearest ↓ bilinear ↑              | 26.10                 | 28.9             | 31.7             | 0.981         | 0.406         | 0.097    | 0.00%   | 0.0%               | 0.0%                   |
 
 ### scale 0.37
 
-| method | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
-|---|---|---|---|---|---|---|---|---|---|
-| LS + bicubic, clip (default) | 27.65 | exact | exact | 0.997 | 0.831 | 0.154 | 0.70% | 6.5% | 15.6% |
-| LS + bicubic, exact | 27.70 | exact | exact | 1.000 | 0.863 | 0.160 | 1.00% | 15.6% | 15.6% |
-| LS + bicubic, clip, smoothing 0.5 | 27.19 | 37.6 | 39.4 | 0.983 | 0.499 | 0.068 | 0.11% | 5.6% | 8.2% |
-| LS + bicubic, clip, smoothing 2 | 25.29 | 33.7 | 34.4 | 0.946 | 0.174 | 0.017 | 0.00% | 0.0% | 0.0% |
-| LS + bilinear, clip | 27.29 | exact | exact | 0.989 | 0.720 | 0.191 | 0.29% | 0.0% | 16.4% |
-| LS + bilinear, exact | 27.50 | exact | exact | 0.999 | 0.812 | 0.215 | 0.99% | 16.4% | 16.4% |
-| LS + nearest-exact | 24.99 | exact | exact | 0.978 | 0.477 | 1.018 | 0.00% | 0.0% | 0.0% |
-| bicubic-aa ↓ bicubic ↑ | 26.98 | 37.6 | 39.7 | 0.994 | 0.437 | 0.045 | 0.24% | 7.3% | 7.3% |
-| bilinear-aa ↓ bilinear ↑ | 25.45 | 32.8 | 35.2 | 0.957 | 0.179 | 0.032 | 0.00% | 0.0% | 0.0% |
-| area ↓ nearest-exact ↑ | 24.33 | 32.1 | 32.5 | 0.969 | 0.331 | 0.761 | 0.00% | 0.0% | 0.0% |
-| nearest ↓ nearest ↑ | 18.28 | 16.8 | 16.9 | 0.989 | 0.932 | 1.650 | 0.00% | 0.0% | 0.0% |
-| nearest ↓ bilinear ↑ | 21.23 | 22.3 | 24.6 | 0.977 | 0.541 | 0.134 | 0.01% | 0.0% | 0.0% |
+| method                            | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
+| --------------------------------- | --------------------- | ---------------- | ---------------- | ------------- | ------------- | -------- | ------- | ------------------ | ---------------------- |
+| LS + bicubic, clip (default)      | 27.65                 | exact            | exact            | 0.997         | 0.831         | 0.154    | 0.70%   | 6.5%               | 15.6%                  |
+| LS + bicubic, exact               | 27.70                 | exact            | exact            | 1.000         | 0.863         | 0.160    | 1.00%   | 15.6%              | 15.6%                  |
+| LS + bicubic, clip, smoothing 0.5 | 27.19                 | 37.6             | 39.4             | 0.983         | 0.499         | 0.068    | 0.11%   | 5.6%               | 8.2%                   |
+| LS + bicubic, clip, smoothing 2   | 25.29                 | 33.7             | 34.4             | 0.946         | 0.174         | 0.017    | 0.00%   | 0.0%               | 0.0%                   |
+| LS + bilinear, clip               | 27.29                 | exact            | exact            | 0.989         | 0.720         | 0.191    | 0.29%   | 0.0%               | 16.4%                  |
+| LS + bilinear, exact              | 27.50                 | exact            | exact            | 0.999         | 0.812         | 0.215    | 0.99%   | 16.4%              | 16.4%                  |
+| LS + nearest-exact                | 24.99                 | exact            | exact            | 0.978         | 0.477         | 1.018    | 0.00%   | 0.0%               | 0.0%                   |
+| bicubic-aa ↓ bicubic ↑            | 26.98                 | 37.6             | 39.7             | 0.994         | 0.437         | 0.045    | 0.24%   | 7.3%               | 7.3%                   |
+| bilinear-aa ↓ bilinear ↑          | 25.45                 | 32.8             | 35.2             | 0.957         | 0.179         | 0.032    | 0.00%   | 0.0%               | 0.0%                   |
+| area ↓ nearest-exact ↑            | 24.33                 | 32.1             | 32.5             | 0.969         | 0.331         | 0.761    | 0.00%   | 0.0%               | 0.0%                   |
+| nearest ↓ nearest ↑               | 18.28                 | 16.8             | 16.9             | 0.989         | 0.932         | 1.650    | 0.00%   | 0.0%               | 0.0%                   |
+| nearest ↓ bilinear ↑              | 21.23                 | 22.3             | 24.6             | 0.977         | 0.541         | 0.134    | 0.01%   | 0.0%               | 0.0%                   |
 
 ### scale 0.25
 
-| method | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
-|---|---|---|---|---|---|---|---|---|---|
-| LS + bicubic, clip (default) | 25.27 | exact | exact | 0.997 | 0.847 | 0.126 | 0.98% | 6.3% | 14.8% |
-| LS + bicubic, exact | 25.31 | exact | exact | 1.000 | 0.872 | 0.131 | 1.30% | 14.8% | 14.8% |
-| LS + bicubic, clip, smoothing 0.5 | 24.87 | 35.9 | 37.8 | 0.978 | 0.510 | 0.058 | 0.13% | 5.2% | 7.2% |
-| LS + bicubic, clip, smoothing 2 | 23.21 | 32.2 | 33.0 | 0.929 | 0.181 | 0.014 | 0.00% | 0.0% | 0.0% |
-| LS + bilinear, clip | 24.99 | exact | exact | 0.985 | 0.733 | 0.145 | 0.31% | 0.0% | 16.5% |
-| LS + bilinear, exact | 25.20 | exact | exact | 0.999 | 0.837 | 0.168 | 1.25% | 16.5% | 16.5% |
-| LS + nearest-exact | 23.01 | exact | exact | 0.971 | 0.464 | 0.840 | 0.00% | 0.0% | 0.0% |
-| bicubic-aa ↓ bicubic ↑ | 24.68 | 35.8 | 37.9 | 0.991 | 0.446 | 0.039 | 0.31% | 7.0% | 7.0% |
-| bilinear-aa ↓ bilinear ↑ | 23.29 | 31.1 | 33.7 | 0.941 | 0.178 | 0.023 | 0.00% | 0.0% | 0.0% |
-| area ↓ nearest-exact ↑ | 23.01 | exact | exact | 0.971 | 0.464 | 0.840 | 0.00% | 0.0% | 0.0% |
-| nearest ↓ nearest ↑ | 18.99 | exact | exact | 0.993 | 0.880 | 1.469 | 0.00% | 0.0% | 0.0% |
-| nearest ↓ bilinear ↑ | 20.64 | 22.7 | 25.4 | 0.975 | 0.500 | 0.106 | 0.01% | 0.0% | 0.0% |
+| method                            | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
+| --------------------------------- | --------------------- | ---------------- | ---------------- | ------------- | ------------- | -------- | ------- | ------------------ | ---------------------- |
+| LS + bicubic, clip (default)      | 25.27                 | exact            | exact            | 0.997         | 0.847         | 0.126    | 0.98%   | 6.3%               | 14.8%                  |
+| LS + bicubic, exact               | 25.31                 | exact            | exact            | 1.000         | 0.872         | 0.131    | 1.30%   | 14.8%              | 14.8%                  |
+| LS + bicubic, clip, smoothing 0.5 | 24.87                 | 35.9             | 37.8             | 0.978         | 0.510         | 0.058    | 0.13%   | 5.2%               | 7.2%                   |
+| LS + bicubic, clip, smoothing 2   | 23.21                 | 32.2             | 33.0             | 0.929         | 0.181         | 0.014    | 0.00%   | 0.0%               | 0.0%                   |
+| LS + bilinear, clip               | 24.99                 | exact            | exact            | 0.985         | 0.733         | 0.145    | 0.31%   | 0.0%               | 16.5%                  |
+| LS + bilinear, exact              | 25.20                 | exact            | exact            | 0.999         | 0.837         | 0.168    | 1.25%   | 16.5%              | 16.5%                  |
+| LS + nearest-exact                | 23.01                 | exact            | exact            | 0.971         | 0.464         | 0.840    | 0.00%   | 0.0%               | 0.0%                   |
+| bicubic-aa ↓ bicubic ↑            | 24.68                 | 35.8             | 37.9             | 0.991         | 0.446         | 0.039    | 0.31%   | 7.0%               | 7.0%                   |
+| bilinear-aa ↓ bilinear ↑          | 23.29                 | 31.1             | 33.7             | 0.941         | 0.178         | 0.023    | 0.00%   | 0.0%               | 0.0%                   |
+| area ↓ nearest-exact ↑            | 23.01                 | exact            | exact            | 0.971         | 0.464         | 0.840    | 0.00%   | 0.0%               | 0.0%                   |
+| nearest ↓ nearest ↑               | 18.99                 | exact            | exact            | 0.993         | 0.880         | 1.469    | 0.00%   | 0.0%               | 0.0%                   |
+| nearest ↓ bilinear ↑              | 20.64                 | 22.7             | 25.4             | 0.975         | 0.500         | 0.106    | 0.01%   | 0.0%               | 0.0%                   |
 
 ### scale 0.125
 
-| method | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
-|---|---|---|---|---|---|---|---|---|---|
-| LS + bicubic, clip (default) | 21.52 | exact | exact | 0.988 | 0.809 | 0.105 | 1.51% | 6.6% | 14.7% |
-| LS + bicubic, exact | 21.55 | exact | exact | 1.000 | 0.845 | 0.109 | 2.09% | 14.7% | 14.7% |
-| LS + bicubic, clip, smoothing 0.5 | 21.21 | 33.4 | 35.4 | 0.964 | 0.474 | 0.047 | 0.29% | 5.6% | 7.7% |
-| LS + bicubic, clip, smoothing 2 | 19.96 | 30.2 | 31.0 | 0.888 | 0.160 | 0.011 | 0.00% | 0.0% | 0.0% |
-| LS + bilinear, clip | 21.29 | exact | exact | 0.965 | 0.706 | 0.123 | 0.28% | 0.0% | 17.0% |
-| LS + bilinear, exact | 21.45 | exact | exact | 0.999 | 0.797 | 0.139 | 1.99% | 17.0% | 17.0% |
-| LS + nearest-exact | 19.89 | exact | exact | 0.954 | 0.425 | 0.550 | 0.00% | 0.0% | 0.0% |
-| bicubic-aa ↓ bicubic ↑ | 21.05 | 33.3 | 35.6 | 0.987 | 0.411 | 0.031 | 0.60% | 7.6% | 7.6% |
-| bilinear-aa ↓ bilinear ↑ | 20.08 | 29.2 | 31.9 | 0.911 | 0.165 | 0.019 | 0.00% | 0.0% | 0.0% |
-| area ↓ nearest-exact ↑ | 19.89 | exact | exact | 0.954 | 0.425 | 0.550 | 0.00% | 0.0% | 0.0% |
-| nearest ↓ nearest ↑ | 15.63 | exact | exact | 0.993 | 0.996 | 1.103 | 0.00% | 0.0% | 0.0% |
-| nearest ↓ bilinear ↑ | 17.18 | 19.1 | 21.9 | 0.967 | 0.589 | 0.097 | 0.04% | 0.0% | 0.0% |
+| method                            | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
+| --------------------------------- | --------------------- | ---------------- | ---------------- | ------------- | ------------- | -------- | ------- | ------------------ | ---------------------- |
+| LS + bicubic, clip (default)      | 21.52                 | exact            | exact            | 0.988         | 0.809         | 0.105    | 1.51%   | 6.6%               | 14.7%                  |
+| LS + bicubic, exact               | 21.55                 | exact            | exact            | 1.000         | 0.845         | 0.109    | 2.09%   | 14.7%              | 14.7%                  |
+| LS + bicubic, clip, smoothing 0.5 | 21.21                 | 33.4             | 35.4             | 0.964         | 0.474         | 0.047    | 0.29%   | 5.6%               | 7.7%                   |
+| LS + bicubic, clip, smoothing 2   | 19.96                 | 30.2             | 31.0             | 0.888         | 0.160         | 0.011    | 0.00%   | 0.0%               | 0.0%                   |
+| LS + bilinear, clip               | 21.29                 | exact            | exact            | 0.965         | 0.706         | 0.123    | 0.28%   | 0.0%               | 17.0%                  |
+| LS + bilinear, exact              | 21.45                 | exact            | exact            | 0.999         | 0.797         | 0.139    | 1.99%   | 17.0%              | 17.0%                  |
+| LS + nearest-exact                | 19.89                 | exact            | exact            | 0.954         | 0.425         | 0.550    | 0.00%   | 0.0%               | 0.0%                   |
+| bicubic-aa ↓ bicubic ↑            | 21.05                 | 33.3             | 35.6             | 0.987         | 0.411         | 0.031    | 0.60%   | 7.6%               | 7.6%                   |
+| bilinear-aa ↓ bilinear ↑          | 20.08                 | 29.2             | 31.9             | 0.911         | 0.165         | 0.019    | 0.00%   | 0.0%               | 0.0%                   |
+| area ↓ nearest-exact ↑            | 19.89                 | exact            | exact            | 0.954         | 0.425         | 0.550    | 0.00%   | 0.0%               | 0.0%                   |
+| nearest ↓ nearest ↑               | 15.63                 | exact            | exact            | 0.993         | 0.996         | 1.103    | 0.00%   | 0.0%               | 0.0%                   |
+| nearest ↓ bilinear ↑              | 17.18                 | 19.1             | 21.9             | 0.967         | 0.589         | 0.097    | 0.04%   | 0.0%               | 0.0%                   |
 
 ## photo-grey
 
 ### scale 0.5
 
-| method | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
-|---|---|---|---|---|---|---|---|---|---|
-| LS + bicubic, clip (default) | 30.13 | exact | exact | 0.998 | 0.827 | 0.233 | 0.84% | – | – |
-| LS + bicubic, exact | 30.19 | exact | exact | 1.000 | 0.851 | 0.240 | 0.96% | – | – |
-| LS + bicubic, clip, smoothing 0.5 | 29.52 | 38.7 | 40.6 | 0.986 | 0.490 | 0.105 | 0.14% | – | – |
-| LS + bicubic, clip, smoothing 2 | 27.20 | 34.9 | 35.7 | 0.954 | 0.169 | 0.026 | 0.00% | – | – |
-| LS + bilinear, clip | 29.67 | exact | exact | 0.989 | 0.743 | 0.209 | 0.32% | – | – |
-| LS + bilinear, exact | 30.19 | exact | exact | 1.000 | 0.851 | 0.240 | 0.96% | – | – |
-| LS + nearest-exact | 27.29 | exact | exact | 0.985 | 0.522 | 1.374 | 0.00% | – | – |
-| bicubic-aa ↓ bicubic ↑ | 29.16 | 38.5 | 40.7 | 0.995 | 0.410 | 0.066 | 0.18% | – | – |
-| bilinear-aa ↓ bilinear ↑ | 27.00 | 33.5 | 36.2 | 0.958 | 0.138 | 0.018 | 0.00% | – | – |
-| area ↓ nearest-exact ↑ | 27.29 | exact | exact | 0.985 | 0.522 | 1.374 | 0.00% | – | – |
-| nearest ↓ nearest ↑ | 24.24 | exact | exact | 0.993 | 0.872 | 2.029 | 0.00% | – | – |
-| nearest ↓ bilinear ↑ | 26.10 | 28.9 | 31.7 | 0.978 | 0.405 | 0.097 | 0.00% | – | – |
+| method                            | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
+| --------------------------------- | --------------------- | ---------------- | ---------------- | ------------- | ------------- | -------- | ------- | ------------------ | ---------------------- |
+| LS + bicubic, clip (default)      | 30.13                 | exact            | exact            | 0.998         | 0.827         | 0.233    | 0.84%   | –                  | –                      |
+| LS + bicubic, exact               | 30.19                 | exact            | exact            | 1.000         | 0.851         | 0.240    | 0.96%   | –                  | –                      |
+| LS + bicubic, clip, smoothing 0.5 | 29.52                 | 38.7             | 40.6             | 0.986         | 0.490         | 0.105    | 0.14%   | –                  | –                      |
+| LS + bicubic, clip, smoothing 2   | 27.20                 | 34.9             | 35.7             | 0.954         | 0.169         | 0.026    | 0.00%   | –                  | –                      |
+| LS + bilinear, clip               | 29.67                 | exact            | exact            | 0.989         | 0.743         | 0.209    | 0.32%   | –                  | –                      |
+| LS + bilinear, exact              | 30.19                 | exact            | exact            | 1.000         | 0.851         | 0.240    | 0.96%   | –                  | –                      |
+| LS + nearest-exact                | 27.29                 | exact            | exact            | 0.985         | 0.522         | 1.374    | 0.00%   | –                  | –                      |
+| bicubic-aa ↓ bicubic ↑            | 29.16                 | 38.5             | 40.7             | 0.995         | 0.410         | 0.066    | 0.18%   | –                  | –                      |
+| bilinear-aa ↓ bilinear ↑          | 27.00                 | 33.5             | 36.2             | 0.958         | 0.138         | 0.018    | 0.00%   | –                  | –                      |
+| area ↓ nearest-exact ↑            | 27.29                 | exact            | exact            | 0.985         | 0.522         | 1.374    | 0.00%   | –                  | –                      |
+| nearest ↓ nearest ↑               | 24.24                 | exact            | exact            | 0.993         | 0.872         | 2.029    | 0.00%   | –                  | –                      |
+| nearest ↓ bilinear ↑              | 26.10                 | 28.9             | 31.7             | 0.978         | 0.405         | 0.097    | 0.00%   | –                  | –                      |
 
 ### scale 0.37
 
-| method | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
-|---|---|---|---|---|---|---|---|---|---|
-| LS + bicubic, clip (default) | 27.66 | exact | exact | 0.998 | 0.839 | 0.156 | 0.83% | – | – |
-| LS + bicubic, exact | 27.69 | exact | exact | 1.000 | 0.862 | 0.160 | 1.02% | – | – |
-| LS + bicubic, clip, smoothing 0.5 | 27.18 | 37.6 | 39.4 | 0.981 | 0.499 | 0.069 | 0.11% | – | – |
-| LS + bicubic, clip, smoothing 2 | 25.28 | 33.7 | 34.4 | 0.939 | 0.174 | 0.017 | 0.00% | – | – |
-| LS + bilinear, clip | 27.32 | exact | exact | 0.990 | 0.735 | 0.194 | 0.38% | – | – |
-| LS + bilinear, exact | 27.49 | exact | exact | 0.999 | 0.811 | 0.215 | 1.02% | – | – |
-| LS + nearest-exact | 25.00 | exact | exact | 0.975 | 0.476 | 1.004 | 0.00% | – | – |
-| bicubic-aa ↓ bicubic ↑ | 26.97 | 37.6 | 39.7 | 0.993 | 0.436 | 0.045 | 0.22% | – | – |
-| bilinear-aa ↓ bilinear ↑ | 25.44 | 32.8 | 35.2 | 0.951 | 0.178 | 0.032 | 0.00% | – | – |
-| area ↓ nearest-exact ↑ | 24.34 | 32.1 | 32.5 | 0.965 | 0.330 | 0.748 | 0.00% | – | – |
-| nearest ↓ nearest ↑ | 18.28 | 16.8 | 16.9 | 0.989 | 0.931 | 1.639 | 0.00% | – | – |
-| nearest ↓ bilinear ↑ | 21.24 | 22.3 | 24.7 | 0.975 | 0.541 | 0.134 | 0.01% | – | – |
+| method                            | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
+| --------------------------------- | --------------------- | ---------------- | ---------------- | ------------- | ------------- | -------- | ------- | ------------------ | ---------------------- |
+| LS + bicubic, clip (default)      | 27.66                 | exact            | exact            | 0.998         | 0.839         | 0.156    | 0.83%   | –                  | –                      |
+| LS + bicubic, exact               | 27.69                 | exact            | exact            | 1.000         | 0.862         | 0.160    | 1.02%   | –                  | –                      |
+| LS + bicubic, clip, smoothing 0.5 | 27.18                 | 37.6             | 39.4             | 0.981         | 0.499         | 0.069    | 0.11%   | –                  | –                      |
+| LS + bicubic, clip, smoothing 2   | 25.28                 | 33.7             | 34.4             | 0.939         | 0.174         | 0.017    | 0.00%   | –                  | –                      |
+| LS + bilinear, clip               | 27.32                 | exact            | exact            | 0.990         | 0.735         | 0.194    | 0.38%   | –                  | –                      |
+| LS + bilinear, exact              | 27.49                 | exact            | exact            | 0.999         | 0.811         | 0.215    | 1.02%   | –                  | –                      |
+| LS + nearest-exact                | 25.00                 | exact            | exact            | 0.975         | 0.476         | 1.004    | 0.00%   | –                  | –                      |
+| bicubic-aa ↓ bicubic ↑            | 26.97                 | 37.6             | 39.7             | 0.993         | 0.436         | 0.045    | 0.22%   | –                  | –                      |
+| bilinear-aa ↓ bilinear ↑          | 25.44                 | 32.8             | 35.2             | 0.951         | 0.178         | 0.032    | 0.00%   | –                  | –                      |
+| area ↓ nearest-exact ↑            | 24.34                 | 32.1             | 32.5             | 0.965         | 0.330         | 0.748    | 0.00%   | –                  | –                      |
+| nearest ↓ nearest ↑               | 18.28                 | 16.8             | 16.9             | 0.989         | 0.931         | 1.639    | 0.00%   | –                  | –                      |
+| nearest ↓ bilinear ↑              | 21.24                 | 22.3             | 24.7             | 0.975         | 0.541         | 0.134    | 0.01%   | –                  | –                      |
 
 ### scale 0.25
 
-| method | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
-|---|---|---|---|---|---|---|---|---|---|
-| LS + bicubic, clip (default) | 25.27 | exact | exact | 0.997 | 0.853 | 0.126 | 1.16% | – | – |
-| LS + bicubic, exact | 25.30 | exact | exact | 1.000 | 0.873 | 0.130 | 1.42% | – | – |
-| LS + bicubic, clip, smoothing 0.5 | 24.86 | 35.9 | 37.7 | 0.975 | 0.511 | 0.057 | 0.13% | – | – |
-| LS + bicubic, clip, smoothing 2 | 23.20 | 32.2 | 33.0 | 0.920 | 0.181 | 0.014 | 0.00% | – | – |
-| LS + bilinear, clip | 25.01 | exact | exact | 0.986 | 0.752 | 0.148 | 0.43% | – | – |
-| LS + bilinear, exact | 25.19 | exact | exact | 0.999 | 0.837 | 0.167 | 1.35% | – | – |
-| LS + nearest-exact | 23.01 | exact | exact | 0.968 | 0.465 | 0.824 | 0.00% | – | – |
-| bicubic-aa ↓ bicubic ↑ | 24.67 | 35.8 | 37.8 | 0.990 | 0.447 | 0.039 | 0.28% | – | – |
-| bilinear-aa ↓ bilinear ↑ | 23.29 | 31.1 | 33.7 | 0.934 | 0.178 | 0.023 | 0.00% | – | – |
-| area ↓ nearest-exact ↑ | 23.01 | exact | exact | 0.968 | 0.465 | 0.824 | 0.00% | – | – |
-| nearest ↓ nearest ↑ | 18.99 | exact | exact | 0.994 | 0.880 | 1.453 | 0.00% | – | – |
-| nearest ↓ bilinear ↑ | 20.65 | 22.7 | 25.5 | 0.974 | 0.500 | 0.106 | 0.01% | – | – |
+| method                            | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
+| --------------------------------- | --------------------- | ---------------- | ---------------- | ------------- | ------------- | -------- | ------- | ------------------ | ---------------------- |
+| LS + bicubic, clip (default)      | 25.27                 | exact            | exact            | 0.997         | 0.853         | 0.126    | 1.16%   | –                  | –                      |
+| LS + bicubic, exact               | 25.30                 | exact            | exact            | 1.000         | 0.873         | 0.130    | 1.42%   | –                  | –                      |
+| LS + bicubic, clip, smoothing 0.5 | 24.86                 | 35.9             | 37.7             | 0.975         | 0.511         | 0.057    | 0.13%   | –                  | –                      |
+| LS + bicubic, clip, smoothing 2   | 23.20                 | 32.2             | 33.0             | 0.920         | 0.181         | 0.014    | 0.00%   | –                  | –                      |
+| LS + bilinear, clip               | 25.01                 | exact            | exact            | 0.986         | 0.752         | 0.148    | 0.43%   | –                  | –                      |
+| LS + bilinear, exact              | 25.19                 | exact            | exact            | 0.999         | 0.837         | 0.167    | 1.35%   | –                  | –                      |
+| LS + nearest-exact                | 23.01                 | exact            | exact            | 0.968         | 0.465         | 0.824    | 0.00%   | –                  | –                      |
+| bicubic-aa ↓ bicubic ↑            | 24.67                 | 35.8             | 37.8             | 0.990         | 0.447         | 0.039    | 0.28%   | –                  | –                      |
+| bilinear-aa ↓ bilinear ↑          | 23.29                 | 31.1             | 33.7             | 0.934         | 0.178         | 0.023    | 0.00%   | –                  | –                      |
+| area ↓ nearest-exact ↑            | 23.01                 | exact            | exact            | 0.968         | 0.465         | 0.824    | 0.00%   | –                  | –                      |
+| nearest ↓ nearest ↑               | 18.99                 | exact            | exact            | 0.994         | 0.880         | 1.453    | 0.00%   | –                  | –                      |
+| nearest ↓ bilinear ↑              | 20.65                 | 22.7             | 25.5             | 0.974         | 0.500         | 0.106    | 0.01%   | –                  | –                      |
 
 ### scale 0.125
 
-| method | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
-|---|---|---|---|---|---|---|---|---|---|
-| LS + bicubic, clip (default) | 21.52 | exact | exact | 0.988 | 0.811 | 0.104 | 1.72% | – | – |
-| LS + bicubic, exact | 21.55 | exact | exact | 1.000 | 0.846 | 0.107 | 2.22% | – | – |
-| LS + bicubic, clip, smoothing 0.5 | 21.21 | 33.4 | 35.5 | 0.960 | 0.475 | 0.046 | 0.29% | – | – |
-| LS + bicubic, clip, smoothing 2 | 19.97 | 30.2 | 31.1 | 0.875 | 0.160 | 0.011 | 0.00% | – | – |
-| LS + bilinear, clip | 21.29 | exact | exact | 0.964 | 0.714 | 0.123 | 0.38% | – | – |
-| LS + bilinear, exact | 21.44 | exact | exact | 0.999 | 0.798 | 0.137 | 2.11% | – | – |
-| LS + nearest-exact | 19.91 | exact | exact | 0.948 | 0.426 | 0.531 | 0.00% | – | – |
-| bicubic-aa ↓ bicubic ↑ | 21.05 | 33.3 | 35.6 | 0.986 | 0.411 | 0.030 | 0.59% | – | – |
-| bilinear-aa ↓ bilinear ↑ | 20.08 | 29.3 | 31.9 | 0.900 | 0.166 | 0.018 | 0.00% | – | – |
-| area ↓ nearest-exact ↑ | 19.91 | exact | exact | 0.948 | 0.426 | 0.531 | 0.00% | – | – |
-| nearest ↓ nearest ↑ | 15.66 | exact | exact | 0.994 | 1.002 | 1.075 | 0.00% | – | – |
-| nearest ↓ bilinear ↑ | 17.20 | 19.2 | 22.0 | 0.964 | 0.593 | 0.095 | 0.04% | – | – |
+| method                            | PSNR vs original (dB) | consistency (dB) | idempotency (dB) | gain [0, f/2] | gain [f/2, f] | gain > f | halo px | step 0→1 overshoot | step 0.3→0.7 overshoot |
+| --------------------------------- | --------------------- | ---------------- | ---------------- | ------------- | ------------- | -------- | ------- | ------------------ | ---------------------- |
+| LS + bicubic, clip (default)      | 21.52                 | exact            | exact            | 0.988         | 0.811         | 0.104    | 1.72%   | –                  | –                      |
+| LS + bicubic, exact               | 21.55                 | exact            | exact            | 1.000         | 0.846         | 0.107    | 2.22%   | –                  | –                      |
+| LS + bicubic, clip, smoothing 0.5 | 21.21                 | 33.4             | 35.5             | 0.960         | 0.475         | 0.046    | 0.29%   | –                  | –                      |
+| LS + bicubic, clip, smoothing 2   | 19.97                 | 30.2             | 31.1             | 0.875         | 0.160         | 0.011    | 0.00%   | –                  | –                      |
+| LS + bilinear, clip               | 21.29                 | exact            | exact            | 0.964         | 0.714         | 0.123    | 0.38%   | –                  | –                      |
+| LS + bilinear, exact              | 21.44                 | exact            | exact            | 0.999         | 0.798         | 0.137    | 2.11%   | –                  | –                      |
+| LS + nearest-exact                | 19.91                 | exact            | exact            | 0.948         | 0.426         | 0.531    | 0.00%   | –                  | –                      |
+| bicubic-aa ↓ bicubic ↑            | 21.05                 | 33.3             | 35.6             | 0.986         | 0.411         | 0.030    | 0.59%   | –                  | –                      |
+| bilinear-aa ↓ bilinear ↑          | 20.08                 | 29.3             | 31.9             | 0.900         | 0.166         | 0.018    | 0.00%   | –                  | –                      |
+| area ↓ nearest-exact ↑            | 19.91                 | exact            | exact            | 0.948         | 0.426         | 0.531    | 0.00%   | –                  | –                      |
+| nearest ↓ nearest ↑               | 15.66                 | exact            | exact            | 0.994         | 1.002         | 1.075    | 0.00%   | –                  | –                      |
+| nearest ↓ bilinear ↑              | 17.20                 | 19.2             | 22.0             | 0.964         | 0.593         | 0.095    | 0.04%   | –                  | –                      |
 
 ## CPU time, 3×side×side float32, one thread (median ms)
 
-| call | 224 | 512 | 1024 |
-|---|---|---|---|
-| LS + bicubic, fixed | 1.30 | 8.40 | 56.75 |
+| call                 | 224  | 512   | 1024  |
+| -------------------- | ---- | ----- | ----- |
+| LS + bicubic, fixed  | 1.30 | 8.40  | 56.75 |
 | LS + bicubic, random | 2.17 | 14.72 | 79.12 |
-| resize pair, fixed | 1.26 | 6.20 | 25.10 |
+| resize pair, fixed   | 1.26 | 6.20  | 25.10 |

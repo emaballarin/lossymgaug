@@ -692,7 +692,7 @@ vary by up to ±30% between runs, the ratios less).
 ### Low-rank: `src/lossymgaug/lowrank.py` (done 27/11/2026, 16:39)
 
 - API: `LowRankApproximation(rank=None, *, energy=None, layout="channel",
-  centre=True, shared_rank=False, clip=True, value_range=None)` and the
+centre=True, shared_rank=False, clip=True, value_range=None)` and the
   functional `low_rank_approximation`. `rank`: an int (absolute), a float
   in (0, 1] (fraction of `min(H, W)`, rounded half up, at least 1), or a
   `(min, max)` range of two ints (drawn inclusive) or two floats; `energy`
@@ -750,10 +750,10 @@ The train phase (500 images) finished; the run then stopped: "BILINEAR at
 0.5: overshoot does not cross the conventional level in [0, 4]". Cause, a
 premise of the design rather than a bug in the metric:
 
-| mid-tone overshoot (%) | conventional | LS κ=0 | κ=1 | κ=4 |
-| ---------------------- | ------------ | ------ | --- | --- |
-| BICUBIC, scales 0.5-0.125 | 6.97-7.59 | 11.11-15.64 | 3.69-4.53 | 0.00 |
-| BILINEAR, scales 0.5-0.125 | 0.00 | 11.11-17.03 | 4.68-5.94 | 0.00 |
+| mid-tone overshoot (%)     | conventional | LS κ=0      | κ=1       | κ=4  |
+| -------------------------- | ------------ | ----------- | --------- | ---- |
+| BICUBIC, scales 0.5-0.125  | 6.97-7.59    | 11.11-15.64 | 3.69-4.53 | 0.00 |
+| BILINEAR, scales 0.5-0.125 | 0.00         | 11.11-17.03 | 4.68-5.94 | 0.00 |
 
 - Antialiased bilinear down and bilinear up have non-negative kernels, so
   the conventional BILINEAR pipeline never overshoots: "ringing like the
@@ -773,26 +773,26 @@ premise of the design rather than a bug in the metric:
 
 Scope: every file touched in session 2, judged whole (no git). Outcomes:
 
-| Finding | Outcome |
-| ------- | ------- |
-| Blocker: κ*_edge cannot exist for BILINEAR (conventional overshoot 0) | fixed: "rings like the conventional pipeline" = overshoot ≤ conventional + 1e-4 of the step; for BILINEAR the smallest κ without ringing; computed first, before any image |
-| Blocker: κ*_halo for BILINEAR rests on a few pixels per image, non-monotone curve | fixed: κ*_halo for BICUBIC only; first crossing (ringing side) documented |
-| Resume with another worker count double-counts; shards carry no configuration | fixed: done images read from every shard of the phase; duplicates refused; each phase records its configuration and refuses shards made with another (old train shards deleted and recomputed) |
-| Guard comment and NOTES: "admits the overshoot of an earlier resize" held for downscales only | fixed: probe extended with float upscales of real images (BICUBIC ≤ 0.132; LANCZOS ≤ 0.229, 7-14% rejected at 0.1); put to the maintainer, who set the slack to **0.2** (BICUBIC 0%, LANCZOS ≤ 0.3% rejected; synthetic saturated detail, up to 0.27 in the reviewer's probes, not kept, still raises). Normalised crops accepted at 0.2 (re-measured): ImageNet statistics 4.3 / 3.0 / 1.8% at 8 / 16 / 32 px, 0% from 128 px; mean = std = 0.5 27.8 / 21.2 / 12.2 / 5.5% at 8 / 16 / 32 / 64 px |
-| NOTES present-tense statements stale (guard ±0.5, `clip=False` required, dense scope, API without `value_range`, (c)/(d) "not implemented") | fixed, with session qualifiers |
-| `LowRankApproximation` forwarding of `shared_rank` / `value_range` untested | fixed: test (asserting that both options change the result) and two mutants |
-| `bounded` assertion in the low-rank clip test passes with wrong bounds | fixed: equality with the clamp of the unclipped output, clamping shown to bite |
-| Note: docstring build time 0.15-0.55 s at 4096 px vs 148-667 ms measured | fixed: 0.15-0.7 s |
-| Note: NaN spread is size-dependent with row blocks | fixed in the docstring and NOTES (27% of a 1000 × 50 plane at 0.95, in the reviewer's probe, not kept) |
-| Note: scalar-low/per-channel-high and tensor bounds never run | fixed: test of both spellings and two mutants (the tensor row first failed because `torch.tensor` defaults to float32: test corrected, implementation right) |
-| Note: κ*_edge ran after the costly phase | fixed: first |
-| Note: `--val-limit` took one class; reporting phase never run | fixed: seeded random subset; smoke run on 28 images completed (self-check 0, tables written) |
-| Note: dead `STANDARD_DOWN` / `LS_DOWN` constants | removed |
-| Note: numpy missing from the dev extras | added |
-| Note: `p` rejects numpy scalars | fixed: any `numbers.Real` |
-| Note: `shared_rank` is a no-op outside energy with the channel layout | reported: documented in the docstrings, kept |
-| Note: "CUDA equals CPU on all 2²⁴ triples" not reproducible | fixed: `grayscale_vs_cifargs.py` checks CUDA too when present |
-| Note: clip-guard probe reimplements the guard | kept: it sweeps the slack, which the shared guard fixes |
+| Finding                                                                                                                                     | Outcome                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Blocker: κ*_edge cannot exist for BILINEAR (conventional overshoot 0)                                                                       | fixed: "rings like the conventional pipeline" = overshoot ≤ conventional + 1e-4 of the step; for BILINEAR the smallest κ without ringing; computed first, before any image                                                                                                                                                                                                                                                                                                                        |
+| Blocker: κ*_halo for BILINEAR rests on a few pixels per image, non-monotone curve                                                           | fixed: κ*_halo for BICUBIC only; first crossing (ringing side) documented                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Resume with another worker count double-counts; shards carry no configuration                                                               | fixed: done images read from every shard of the phase; duplicates refused; each phase records its configuration and refuses shards made with another (old train shards deleted and recomputed)                                                                                                                                                                                                                                                                                                    |
+| Guard comment and NOTES: "admits the overshoot of an earlier resize" held for downscales only                                               | fixed: probe extended with float upscales of real images (BICUBIC ≤ 0.132; LANCZOS ≤ 0.229, 7-14% rejected at 0.1); put to the maintainer, who set the slack to **0.2** (BICUBIC 0%, LANCZOS ≤ 0.3% rejected; synthetic saturated detail, up to 0.27 in the reviewer's probes, not kept, still raises). Normalised crops accepted at 0.2 (re-measured): ImageNet statistics 4.3 / 3.0 / 1.8% at 8 / 16 / 32 px, 0% from 128 px; mean = std = 0.5 27.8 / 21.2 / 12.2 / 5.5% at 8 / 16 / 32 / 64 px |
+| NOTES present-tense statements stale (guard ±0.5, `clip=False` required, dense scope, API without `value_range`, (c)/(d) "not implemented") | fixed, with session qualifiers                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `LowRankApproximation` forwarding of `shared_rank` / `value_range` untested                                                                 | fixed: test (asserting that both options change the result) and two mutants                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `bounded` assertion in the low-rank clip test passes with wrong bounds                                                                      | fixed: equality with the clamp of the unclipped output, clamping shown to bite                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Note: docstring build time 0.15-0.55 s at 4096 px vs 148-667 ms measured                                                                    | fixed: 0.15-0.7 s                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Note: NaN spread is size-dependent with row blocks                                                                                          | fixed in the docstring and NOTES (27% of a 1000 × 50 plane at 0.95, in the reviewer's probe, not kept)                                                                                                                                                                                                                                                                                                                                                                                            |
+| Note: scalar-low/per-channel-high and tensor bounds never run                                                                               | fixed: test of both spellings and two mutants (the tensor row first failed because `torch.tensor` defaults to float32: test corrected, implementation right)                                                                                                                                                                                                                                                                                                                                      |
+| Note: κ*_edge ran after the costly phase                                                                                                    | fixed: first                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Note: `--val-limit` took one class; reporting phase never run                                                                               | fixed: seeded random subset; smoke run on 28 images completed (self-check 0, tables written)                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Note: dead `STANDARD_DOWN` / `LS_DOWN` constants                                                                                            | removed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Note: numpy missing from the dev extras                                                                                                     | added                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Note: `p` rejects numpy scalars                                                                                                             | fixed: any `numbers.Real`                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Note: `shared_rank` is a no-op outside energy with the channel layout                                                                       | reported: documented in the docstrings, kept                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Note: "CUDA equals CPU on all 2²⁴ triples" not reproducible                                                                                 | fixed: `grayscale_vs_cifargs.py` checks CUDA too when present                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Note: clip-guard probe reimplements the guard                                                                                               | kept: it sweeps the slack, which the shared guard fixes                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 Pyright (project venv): 7 errors fixed (a possibly unbound name, two
 unnarrowed optionals, a loose return type, `_BlockedDown.index` shadowing
@@ -833,23 +833,23 @@ overshoot is at most the conventional one plus 1e-4 of the step height,
 i.e. 0.01 points, which is where every κ*_edge lands) beats the
 conventional pipeline at every scale:
 
-| scale | κ*_edge | ΔPSNR dB [95% CI] | wins | ΔPSNR p05 | overshoot vs conv. | halo px vs conv. | gain [f/2, f] vs conv. |
-| ----- | ------- | ----------------- | ---- | --------- | ------------------ | ---------------- | ---------------------- |
-| 0.5   | 0.470 | +0.392 [+0.387, +0.398] | 98.4% | +0.247 | 7.59 / 7.58% | 0.206 / 0.247% | 0.507 / 0.411 |
-| 0.37  | 0.586 | +0.085 [+0.079, +0.091] | 95.6% | +0.020 | 7.28 / 7.27% | 0.137 / 0.291% | 0.455 / 0.426 |
-| 0.25  | 0.532 | +0.132 [+0.129, +0.135] | 99.4% | +0.072 | 6.98 / 6.97% | 0.241 / 0.419% | 0.463 / 0.408 |
-| 0.125 | 0.506 | +0.110 [+0.108, +0.111] | 99.9% | +0.053 | 7.60 / 7.59% | 0.405 / 0.708% | 0.452 / 0.390 |
+| scale | κ*_edge | ΔPSNR dB [95% CI]       | wins  | ΔPSNR p05 | overshoot vs conv. | halo px vs conv. | gain [f/2, f] vs conv. |
+| ----- | ------- | ----------------------- | ----- | --------- | ------------------ | ---------------- | ---------------------- |
+| 0.5   | 0.470   | +0.392 [+0.387, +0.398] | 98.4% | +0.247    | 7.59 / 7.58%       | 0.206 / 0.247%   | 0.507 / 0.411          |
+| 0.37  | 0.586   | +0.085 [+0.079, +0.091] | 95.6% | +0.020    | 7.28 / 7.27%       | 0.137 / 0.291%   | 0.455 / 0.426          |
+| 0.25  | 0.532   | +0.132 [+0.129, +0.135] | 99.4% | +0.072    | 6.98 / 6.97%       | 0.241 / 0.419%   | 0.463 / 0.408          |
+| 0.125 | 0.506   | +0.110 [+0.108, +0.111] | 99.9% | +0.053    | 7.60 / 7.59%       | 0.405 / 0.708%   | 0.452 / 0.390          |
 
 The per-image tails are heavy, and the mean of per-image dB weights every
 image's log-MSE ratio equally, however small its error. Pooling the MSE over
 all images instead (the ΔPSNR of the mean MSE) keeps every gain:
 
-| scale | images losing (of 3,925) | worst ΔPSNR | p01 | losses below -0.5 dB | their median conventional PSNR | pooled-MSE ΔPSNR |
-| ----- | ------------------------ | ----------- | --- | -------------------- | ------------------------------ | ---------------- |
-| 0.5   | 61  | -1.40 | -0.22 | 24 | 47.4 dB | +0.358 |
-| 0.37  | 173 | -3.03 | -0.61 | 49 | 41.3 dB | +0.105 |
-| 0.25  | 22  | -2.74 | +0.04 | 7  | 41.0 dB | +0.121 |
-| 0.125 | 4   | -0.05 | +0.03 | 0  | –       | +0.100 |
+| scale | images losing (of 3,925) | worst ΔPSNR | p01   | losses below -0.5 dB | their median conventional PSNR | pooled-MSE ΔPSNR |
+| ----- | ------------------------ | ----------- | ----- | -------------------- | ------------------------------ | ---------------- |
+| 0.5   | 61                       | -1.40       | -0.22 | 24                   | 47.4 dB                        | +0.358           |
+| 0.37  | 173                      | -3.03       | -0.61 | 49                   | 41.3 dB                        | +0.105           |
+| 0.25  | 22                       | -2.74       | +0.04 | 7                    | 41.0 dB                        | +0.121           |
+| 0.125 | 4                        | -0.05       | +0.03 | 0                    | –                              | +0.100           |
 
 The large losses fall on near-flat images that the conventional pipeline
 already reconstructs at 39-47 dB (median over all images: 21-28 dB),
@@ -920,22 +920,21 @@ against the JSON), the bootstrap re-run with another seed, κ*_halo
 recomputed from the train shards, and train/val overlap checked (none).
 Outcomes:
 
-| Finding | Outcome |
-| ------- | ------- |
-| Conventional overshoot range 6.97-7.58% (7.59% at 0.125) | fixed |
-| κ*_edge defined as "at most the conventional overshoot", but every κ*_edge sits 0.01 points above (tolerance 1e-4) | fixed: tolerance stated |
-| "The one-photo claim holds only approximately" credited ImageNette with a synthetic-edge result | fixed: reworded; ImageNette establishes the PSNR side |
-| Heavy per-image tails not mentioned; "96-100%" really 95.6-99.9% | fixed: tail table, pooled-MSE ΔPSNR (every BICUBIC gain stays positive), verdict reworded; tails recomputed independently and identical |
-| κ = 0.6 tail understated ("slightly") | fixed: counts and percentiles quoted |
-| "+0.04 to +0.39 dB" mixed κ*_edge and κ = 0.6 | fixed |
-| BILINEAR "ties" hides a consistent loss at 0.37 (98% of images) | fixed: stated with pooled values |
-| Ours clipped, conventional not: unstated | fixed: stated, with its direction (favours the conventional pipeline) |
-| Self-check holds by construction | fixed: said so, with the independent pairing check |
-| "17 variants"; "2.1 s calibrated" unsourced | fixed: 17 / 16; calibration described as not kept |
-| BILINEAR 0.125 halo minimum at κ = 1.5, not 1 | fixed |
-| Slack 0.2 evasion never measured | fixed: probe re-run with a 0.2 column (other columns identical) |
-| 0.27 and 27% figures unsourced | fixed: labelled as reviewer probes, not kept |
-
+| Finding                                                                                                            | Outcome                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Conventional overshoot range 6.97-7.58% (7.59% at 0.125)                                                           | fixed                                                                                                                                   |
+| κ*_edge defined as "at most the conventional overshoot", but every κ*_edge sits 0.01 points above (tolerance 1e-4) | fixed: tolerance stated                                                                                                                 |
+| "The one-photo claim holds only approximately" credited ImageNette with a synthetic-edge result                    | fixed: reworded; ImageNette establishes the PSNR side                                                                                   |
+| Heavy per-image tails not mentioned; "96-100%" really 95.6-99.9%                                                   | fixed: tail table, pooled-MSE ΔPSNR (every BICUBIC gain stays positive), verdict reworded; tails recomputed independently and identical |
+| κ = 0.6 tail understated ("slightly")                                                                              | fixed: counts and percentiles quoted                                                                                                    |
+| "+0.04 to +0.39 dB" mixed κ*_edge and κ = 0.6                                                                      | fixed                                                                                                                                   |
+| BILINEAR "ties" hides a consistent loss at 0.37 (98% of images)                                                    | fixed: stated with pooled values                                                                                                        |
+| Ours clipped, conventional not: unstated                                                                           | fixed: stated, with its direction (favours the conventional pipeline)                                                                   |
+| Self-check holds by construction                                                                                   | fixed: said so, with the independent pairing check                                                                                      |
+| "17 variants"; "2.1 s calibrated" unsourced                                                                        | fixed: 17 / 16; calibration described as not kept                                                                                       |
+| BILINEAR 0.125 halo minimum at κ = 1.5, not 1                                                                      | fixed                                                                                                                                   |
+| Slack 0.2 evasion never measured                                                                                   | fixed: probe re-run with a 0.2 column (other columns identical)                                                                         |
+| 0.27 and 27% figures unsourced                                                                                     | fixed: labelled as reviewer probes, not kept                                                                                            |
 
 ### Final verification of session 2 (27/11/2026, 18:20)
 

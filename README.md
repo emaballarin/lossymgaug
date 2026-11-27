@@ -7,7 +7,7 @@ size:
 | Transform                                        | What it does                                                                                                                                         |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SimulateLowResolution`                          | makes an image look upscaled from a lower resolution: the most faithful (least-squares) downscale for torchvision's own upscaler, then that upscaler |
-| `LowRankApproximation`                           | replaces each plane (or the image) by a rank-k truncated SVD, by default around its row and column means                                        |
+| `LowRankApproximation`                           | replaces each plane (or the image) by a rank-k truncated SVD, by default around its row and column means                                             |
 | `LuminanceGrayscale`, `RandomLuminanceGrayscale` | colour to grey by linear-light luminance, bit-exact with the greyscale CIFAR (CIFARGS)                                                               |
 
 Each comes with a functional (`simulate_low_resolution`,

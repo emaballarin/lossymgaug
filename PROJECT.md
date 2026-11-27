@@ -36,7 +36,7 @@ data/                # gitignored: imagenette2-320.tgz for the ImageNette script
   must be caught, and every anchor must match exactly once.
 - Lint and format: `pre-commit run --all-files` (ruff with
   `~/ruffconfigs/ebdefault/ruff.toml`), `ruff check . --extend-exclude
-  lossymgaug/_version.py` (the global config does not respect `.gitignore`,
+lossymgaug/_version.py` (the global config does not respect `.gitignore`,
   so a plain `ruff check .` also lints the generated version file).
 - Types: `pyright --pythonpath "$(which python)" lossymgaug` with the venv
   active.
