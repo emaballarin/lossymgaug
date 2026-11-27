@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lossymgaug"
+dynamic = ["version"]
+authors = [
+    {name = "Emanuele Ballarin", email = "emanuele@ballarin.cc"}
+]
+description = "Lossy image augmentations that keep the pixel grid"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Typing :: Typed",
+]
+keywords = [
+    "PyTorch",
+    "torchvision",
+    "Data Augmentation",
+    "Image Augmentation",
+    "Low Resolution",
+    "Low Rank",
+    "Greyscale",
+]
+dependencies = [
+    "pillow",
+    "torch>=2.6",
+    "torchvision>=0.21",
+]
+
+[project.urls]
+Homepage = "https://github.com/emaballarin/lossymgaug"
+
+[dependency-groups]
+dev = [
+    "matplotlib",
+    "numpy",
+    "pytest",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["lossymgaug"]
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "lossymgaug/_version.py"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

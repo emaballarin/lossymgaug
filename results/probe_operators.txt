@@ -1,0 +1,30 @@
+BILINEAR   64-> 32  ‖P_LS‖₂ = 1.000000  ‖P_oblique‖₂ = 1.009950
+BILINEAR   64-> 23  ‖P_LS‖₂ = 1.000000  ‖P_oblique‖₂ = 1.017207
+BILINEAR  128-> 47  ‖P_LS‖₂ = 1.000000  ‖P_oblique‖₂ = 1.016959
+BILINEAR  200-> 25  ‖P_LS‖₂ = 1.000000  ‖P_oblique‖₂ = 1.018830
+BICUBIC    64-> 32  ‖P_LS‖₂ = 1.000000  ‖P_oblique‖₂ = 1.010138
+BICUBIC    64-> 23  ‖P_LS‖₂ = 1.000000  ‖P_oblique‖₂ = 1.015544
+BICUBIC   128-> 47  ‖P_LS‖₂ = 1.000000  ‖P_oblique‖₂ = 1.015300
+BICUBIC   200-> 25  ‖P_LS‖₂ = 1.000000  ‖P_oblique‖₂ = 1.020070
+BILINEAR  200-> 74 κ=0.5  asym 2e-16  eig [-5.0e-16, 1.000000]  const err 1e-15  Nyquist gain 0.657 = 0.986/(1+κ)
+BILINEAR  200-> 74 κ=1.0  asym 2e-16  eig [-4.2e-16, 1.000000]  const err 1e-15  Nyquist gain 0.489 = 0.979/(1+κ)
+BILINEAR  200-> 74 κ=4.0  asym 8e-17  eig [-2.9e-16, 1.000000]  const err 7e-16  Nyquist gain 0.193 = 0.967/(1+κ)
+BILINEAR  200-> 25 κ=0.5  asym 6e-17  eig [-2.8e-16, 1.000000]  const err 2e-15  Nyquist gain 0.640 = 0.959/(1+κ)
+BILINEAR  200-> 25 κ=1.0  asym 4e-17  eig [-2.6e-16, 1.000000]  const err 9e-16  Nyquist gain 0.470 = 0.940/(1+κ)
+BILINEAR  200-> 25 κ=4.0  asym 3e-17  eig [-1.7e-16, 1.000000]  const err 9e-16  Nyquist gain 0.182 = 0.908/(1+κ)
+BILINEAR   64-> 32 κ=0.5  asym 2e-16  eig [-4.1e-16, 1.000000]  const err 9e-16  Nyquist gain 0.639 = 0.959/(1+κ)
+BILINEAR   64-> 32 κ=1.0  asym 6e-17  eig [-4.3e-16, 1.000000]  const err 1e-15  Nyquist gain 0.470 = 0.939/(1+κ)
+BILINEAR   64-> 32 κ=4.0  asym 1e-16  eig [-2.5e-16, 1.000000]  const err 2e-16  Nyquist gain 0.181 = 0.906/(1+κ)
+BICUBIC   200-> 74 κ=0.5  asym 1e-16  eig [-4.6e-16, 1.000000]  const err 1e-15  Nyquist gain 0.659 = 0.988/(1+κ)
+BICUBIC   200-> 74 κ=1.0  asym 2e-16  eig [-4.9e-16, 1.000000]  const err 9e-16  Nyquist gain 0.491 = 0.982/(1+κ)
+BICUBIC   200-> 74 κ=4.0  asym 8e-17  eig [-3.1e-16, 1.000000]  const err 1e-15  Nyquist gain 0.194 = 0.972/(1+κ)
+BICUBIC   200-> 25 κ=0.5  asym 7e-17  eig [-2.7e-16, 1.000000]  const err 1e-15  Nyquist gain 0.643 = 0.965/(1+κ)
+BICUBIC   200-> 25 κ=1.0  asym 6e-17  eig [-2.0e-16, 1.000000]  const err 2e-15  Nyquist gain 0.474 = 0.949/(1+κ)
+BICUBIC   200-> 25 κ=4.0  asym 6e-17  eig [-2.0e-16, 1.000000]  const err 8e-16  Nyquist gain 0.184 = 0.920/(1+κ)
+BICUBIC    64-> 32 κ=0.5  asym 2e-16  eig [-3.6e-16, 1.000000]  const err 9e-16  Nyquist gain 0.648 = 0.972/(1+κ)
+BICUBIC    64-> 32 κ=1.0  asym 2e-16  eig [-3.5e-16, 1.000000]  const err 6e-16  Nyquist gain 0.479 = 0.959/(1+κ)
+BICUBIC    64-> 32 κ=4.0  asym 1e-16  eig [-2.2e-16, 1.000000]  const err 6e-16  Nyquist gain 0.187 = 0.936/(1+κ)
+calibration low 4-7  : Nyquist response = [0.237, 0.819] × 1/(1+κ)  (6 cases)
+calibration low 8-15 : Nyquist response = [0.769, 0.899] × 1/(1+κ)  (12 cases)
+calibration low 16-31: Nyquist response = [0.854, 0.964] × 1/(1+κ)  (24 cases)
+calibration low >= 32: Nyquist response = [0.832, 1.071] × 1/(1+κ)  (126 cases)

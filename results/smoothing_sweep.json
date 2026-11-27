@@ -1,0 +1,1125 @@
+{
+ "cross_check_gap": 1.6653345369377348e-16,
+ "rows": [
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "conventional",
+   "psnr_db": 29.16412891715702,
+   "gain_high_band": 0.41076677246767196,
+   "halo_fraction": 0.0019769965277777776,
+   "step_overshoot": 0.0758056640625,
+   "midtone_step_overshoot": 0.07580566406250017
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=0.0",
+   "psnr_db": 30.110160617973424,
+   "gain_high_band": 0.8187572172278256,
+   "halo_fraction": 0.007376302083333334,
+   "step_overshoot": 0.06089095036327885,
+   "midtone_step_overshoot": 0.11111111111111156
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=0.25",
+   "psnr_db": 29.921359906815958,
+   "gain_high_band": 0.6253959346449154,
+   "halo_fraction": 0.0033539496527777777,
+   "step_overshoot": 0.06403456601698967,
+   "midtone_step_overshoot": 0.09118174799100183
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=0.5",
+   "psnr_db": 29.513144177875613,
+   "gain_high_band": 0.4899828495478643,
+   "halo_fraction": 0.0013194444444444445,
+   "step_overshoot": 0.04909829728866799,
+   "midtone_step_overshoot": 0.07397722916502883
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=1.0",
+   "psnr_db": 28.61101071477097,
+   "gain_high_band": 0.32239286876141493,
+   "halo_fraction": 0.00013997395833333334,
+   "step_overshoot": 0.03513285508702202,
+   "midtone_step_overshoot": 0.04528195623425186
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=2.0",
+   "psnr_db": 27.208760095270495,
+   "gain_high_band": 0.1696606279188633,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.002121918402558265,
+   "midtone_step_overshoot": 0.002121918402558376
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=4.0",
+   "psnr_db": 25.525094508186935,
+   "gain_high_band": 0.06923153008273297,
+   "halo_fraction": 0.00044053819444444446,
+   "step_overshoot": 1.0268507281701865e-21,
+   "midtone_step_overshoot": 5.551115123125783e-16
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=0.25",
+   "psnr_db": 29.999047554957272,
+   "gain_high_band": 0.6706564849977531,
+   "halo_fraction": 0.004748263888888889,
+   "step_overshoot": 0.06569685200224207,
+   "midtone_step_overshoot": 0.10042668373434928
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=0.5",
+   "psnr_db": 29.756512204997843,
+   "gain_high_band": 0.5633341763162766,
+   "halo_fraction": 0.0032063802083333332,
+   "step_overshoot": 0.058497606816119596,
+   "midtone_step_overshoot": 0.09117131929383156
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=1.0",
+   "psnr_db": 29.217616273498002,
+   "gain_high_band": 0.4187055706726345,
+   "halo_fraction": 0.0016872829861111112,
+   "step_overshoot": 0.046672620985835286,
+   "midtone_step_overshoot": 0.07562211456926732
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=2.0",
+   "psnr_db": 28.354170091824763,
+   "gain_high_band": 0.26447865796233627,
+   "halo_fraction": 0.0008919270833333333,
+   "step_overshoot": 0.037763837368439024,
+   "midtone_step_overshoot": 0.051834952066179836
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=4.0",
+   "psnr_db": 27.30321160158295,
+   "gain_high_band": 0.13750087574714556,
+   "halo_fraction": 0.0005620659722222223,
+   "step_overshoot": 0.020816220113426098,
+   "midtone_step_overshoot": 0.03096986187684198
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=16.0",
+   "psnr_db": 25.135056334881295,
+   "gain_high_band": 0.01957072247146722,
+   "halo_fraction": 0.0004958767361111111,
+   "step_overshoot": 0.011176190245684843,
+   "midtone_step_overshoot": 0.030604393402649675
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=64.0",
+   "psnr_db": 23.113172729679363,
+   "gain_high_band": 0.0014342988512840763,
+   "halo_fraction": 0.007588975694444444,
+   "step_overshoot": 0.00701264377549371,
+   "midtone_step_overshoot": 0.031553338355660016
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "conventional",
+   "psnr_db": 26.977992200121854,
+   "gain_high_band": 0.43718035086505935,
+   "halo_fraction": 0.0023589409722222223,
+   "step_overshoot": 0.07266186095077973,
+   "midtone_step_overshoot": 0.07266186095078009
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=0.0",
+   "psnr_db": 27.65293917377285,
+   "gain_high_band": 0.8308108596453793,
+   "halo_fraction": 0.007044270833333333,
+   "step_overshoot": 0.06359626629715298,
+   "midtone_step_overshoot": 0.15637617805277582
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=0.25",
+   "psnr_db": 27.50546942762714,
+   "gain_high_band": 0.6363313744377613,
+   "halo_fraction": 0.0028016493055555555,
+   "step_overshoot": 0.0592727702154352,
+   "midtone_step_overshoot": 0.114841675432944
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=0.5",
+   "psnr_db": 27.1859225578951,
+   "gain_high_band": 0.49921814971800726,
+   "halo_fraction": 0.0011089409722222223,
+   "step_overshoot": 0.055886515106106316,
+   "midtone_step_overshoot": 0.08245083581679205
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=1.0",
+   "psnr_db": 26.465740514482402,
+   "gain_high_band": 0.32973472467494475,
+   "halo_fraction": 0.00014105902777777776,
+   "step_overshoot": 0.03600064622165933,
+   "midtone_step_overshoot": 0.04106925171715792
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=2.0",
+   "psnr_db": 25.287540639987867,
+   "gain_high_band": 0.1742639266701673,
+   "halo_fraction": 3.2552083333333335e-06,
+   "step_overshoot": 0.00017685469378325713,
+   "midtone_step_overshoot": 0.000176854693783729
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=4.0",
+   "psnr_db": 23.805041118225763,
+   "gain_high_band": 0.07143306012738806,
+   "halo_fraction": 0.000234375,
+   "step_overshoot": 1.2647370571920271e-21,
+   "midtone_step_overshoot": 9.71445146547012e-16
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=0.25",
+   "psnr_db": 27.56791964630041,
+   "gain_high_band": 0.683683534975692,
+   "halo_fraction": 0.004379340277777778,
+   "step_overshoot": 0.06175175377774811,
+   "midtone_step_overshoot": 0.12508953314218538
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=0.5",
+   "psnr_db": 27.383023944954545,
+   "gain_high_band": 0.5753941346907689,
+   "halo_fraction": 0.00294921875,
+   "step_overshoot": 0.06193915131970207,
+   "midtone_step_overshoot": 0.1010320037098457
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=1.0",
+   "psnr_db": 26.968937513584557,
+   "gain_high_band": 0.4299506483763015,
+   "halo_fraction": 0.0017957899305555555,
+   "step_overshoot": 0.05555917122987575,
+   "midtone_step_overshoot": 0.0711264976017692
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=2.0",
+   "psnr_db": 26.280162015958652,
+   "gain_high_band": 0.27384587676964683,
+   "halo_fraction": 0.001101345486111111,
+   "step_overshoot": 0.03984962648078372,
+   "midtone_step_overshoot": 0.04973495228329989
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=4.0",
+   "psnr_db": 25.39058795599576,
+   "gain_high_band": 0.14358943691970377,
+   "halo_fraction": 0.0005099826388888889,
+   "step_overshoot": 0.02291416863452486,
+   "midtone_step_overshoot": 0.03255096844140215
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=16.0",
+   "psnr_db": 23.419571316660274,
+   "gain_high_band": 0.020793835490834387,
+   "halo_fraction": 0.000400390625,
+   "step_overshoot": 0.012106699834733444,
+   "midtone_step_overshoot": 0.030530229632210058
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=64.0",
+   "psnr_db": 21.566130738135797,
+   "gain_high_band": 0.0015666460992575376,
+   "halo_fraction": 0.005513237847222222,
+   "step_overshoot": 0.006968293969901294,
+   "midtone_step_overshoot": 0.0316673610598181
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "conventional",
+   "psnr_db": 24.681483763110048,
+   "gain_high_band": 0.44623998353109273,
+   "halo_fraction": 0.0030718315972222223,
+   "step_overshoot": 0.06967854499816895,
+   "midtone_step_overshoot": 0.0696785449981692
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=0.0",
+   "psnr_db": 25.268865242256474,
+   "gain_high_band": 0.8470838508503824,
+   "halo_fraction": 0.009765625,
+   "step_overshoot": 0.06267131887809163,
+   "midtone_step_overshoot": 0.14762051571154428
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=0.25",
+   "psnr_db": 25.142545097765602,
+   "gain_high_band": 0.6494588505205074,
+   "halo_fraction": 0.003918185763888889,
+   "step_overshoot": 0.058240277096258904,
+   "midtone_step_overshoot": 0.10435679019584977
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=0.5",
+   "psnr_db": 24.86875590102254,
+   "gain_high_band": 0.5103938333673936,
+   "halo_fraction": 0.00134765625,
+   "step_overshoot": 0.05141133873993003,
+   "midtone_step_overshoot": 0.07243828903434169
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=1.0",
+   "psnr_db": 24.244646474395854,
+   "gain_high_band": 0.3389176227750002,
+   "halo_fraction": 0.00010959201388888889,
+   "step_overshoot": 0.03647606014071247,
+   "midtone_step_overshoot": 0.03686639820968993
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=2.0",
+   "psnr_db": 23.20992292795898,
+   "gain_high_band": 0.18073020560729808,
+   "halo_fraction": 5.4253472222222224e-06,
+   "step_overshoot": 0.0002625746116746708,
+   "midtone_step_overshoot": 0.000262574611675781
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=4.0",
+   "psnr_db": 21.89957284652618,
+   "gain_high_band": 0.07496716077250921,
+   "halo_fraction": 0.0010633680555555555,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 4.1633363423443375e-16
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=0.25",
+   "psnr_db": 25.19550799346819,
+   "gain_high_band": 0.6976046417402963,
+   "halo_fraction": 0.006022135416666667,
+   "step_overshoot": 0.06425286493654996,
+   "midtone_step_overshoot": 0.11447295527547642
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=0.5",
+   "psnr_db": 25.03553781392175,
+   "gain_high_band": 0.5870739696632722,
+   "halo_fraction": 0.003865017361111111,
+   "step_overshoot": 0.060149804208067856,
+   "midtone_step_overshoot": 0.09020828707703878
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=1.0",
+   "psnr_db": 24.67013816977275,
+   "gain_high_band": 0.43821496700839885,
+   "halo_fraction": 0.0021961805555555554,
+   "step_overshoot": 0.05581162815511709,
+   "midtone_step_overshoot": 0.0669103749288874
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=2.0",
+   "psnr_db": 24.050161911232934,
+   "gain_high_band": 0.2791650080147255,
+   "halo_fraction": 0.0015483940972222223,
+   "step_overshoot": 0.03929245881432064,
+   "midtone_step_overshoot": 0.04850641472633422
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=4.0",
+   "psnr_db": 23.235605227790963,
+   "gain_high_band": 0.14648752658314745,
+   "halo_fraction": 0.0010264756944444444,
+   "step_overshoot": 0.023398854810928953,
+   "midtone_step_overshoot": 0.03145895295905532
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=16.0",
+   "psnr_db": 21.46328605541276,
+   "gain_high_band": 0.021183789946640337,
+   "halo_fraction": 0.001081814236111111,
+   "step_overshoot": 0.012172675268397017,
+   "midtone_step_overshoot": 0.030483600385348284
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=64.0",
+   "psnr_db": 19.905309978684226,
+   "gain_high_band": 0.001640088391873206,
+   "halo_fraction": 0.012823350694444444,
+   "step_overshoot": 0.007154056569285153,
+   "midtone_step_overshoot": 0.03152015379775788
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "conventional",
+   "psnr_db": 21.050245602873645,
+   "gain_high_band": 0.4109491858808676,
+   "halo_fraction": 0.006003689236111111,
+   "step_overshoot": 0.07592595182359219,
+   "midtone_step_overshoot": 0.07592595182359232
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=0.0",
+   "psnr_db": 21.522370649577876,
+   "gain_high_band": 0.8087012307351655,
+   "halo_fraction": 0.015103081597222222,
+   "step_overshoot": 0.06564001543814324,
+   "midtone_step_overshoot": 0.14714546196145506
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=0.25",
+   "psnr_db": 21.42454465691509,
+   "gain_high_band": 0.6101072362095207,
+   "halo_fraction": 0.007261284722222222,
+   "step_overshoot": 0.06214278863938686,
+   "midtone_step_overshoot": 0.10538497913199608
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=0.5",
+   "psnr_db": 21.214693911113063,
+   "gain_high_band": 0.47434977564596476,
+   "halo_fraction": 0.0028938802083333334,
+   "step_overshoot": 0.055978524434351584,
+   "midtone_step_overshoot": 0.07661751664482255
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=1.0",
+   "psnr_db": 20.74237792401567,
+   "gain_high_band": 0.3084796038049048,
+   "halo_fraction": 5.859375e-05,
+   "step_overshoot": 0.03976515541504236,
+   "midtone_step_overshoot": 0.03980063200169692
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=2.0",
+   "psnr_db": 19.95887849346554,
+   "gain_high_band": 0.15976547901400087,
+   "halo_fraction": 1.6276041666666666e-05,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.0
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=4.0",
+   "psnr_db": 18.933187825801056,
+   "gain_high_band": 0.06418338695312592,
+   "halo_fraction": 0.0007682291666666666,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.0
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=0.25",
+   "psnr_db": 21.46019075453807,
+   "gain_high_band": 0.6524353720099577,
+   "halo_fraction": 0.010346137152777778,
+   "step_overshoot": 0.0663458451963487,
+   "midtone_step_overshoot": 0.11539057781820823
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=0.5",
+   "psnr_db": 21.326707361983914,
+   "gain_high_band": 0.541314519701285,
+   "halo_fraction": 0.007263454861111111,
+   "step_overshoot": 0.06347570995337926,
+   "midtone_step_overshoot": 0.09508771172522205
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=1.0",
+   "psnr_db": 21.035937650983662,
+   "gain_high_band": 0.3969820904093825,
+   "halo_fraction": 0.004442274305555555,
+   "step_overshoot": 0.05609858930823908,
+   "midtone_step_overshoot": 0.07102647431710407
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=2.0",
+   "psnr_db": 20.564910993691917,
+   "gain_high_band": 0.24722831136227866,
+   "halo_fraction": 0.002560763888888889,
+   "step_overshoot": 0.03885292529260622,
+   "midtone_step_overshoot": 0.04540714211428682
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=4.0",
+   "psnr_db": 19.96932295155058,
+   "gain_high_band": 0.12631922049587183,
+   "halo_fraction": 0.0016536458333333334,
+   "step_overshoot": 0.022322773194171752,
+   "midtone_step_overshoot": 0.031242808628430544
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=16.0",
+   "psnr_db": 18.649026387080315,
+   "gain_high_band": 0.017292864259440002,
+   "halo_fraction": 0.0019704861111111112,
+   "step_overshoot": 0.011992432497008876,
+   "midtone_step_overshoot": 0.030516814163738807
+  },
+  {
+   "mode": "BICUBIC",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=64.0",
+   "psnr_db": 17.289846239255667,
+   "gain_high_band": 0.0012361085934206705,
+   "halo_fraction": 0.018428819444444446,
+   "step_overshoot": 0.007124489100480469,
+   "midtone_step_overshoot": 0.03161224116187633
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "conventional",
+   "psnr_db": 27.009937679499668,
+   "gain_high_band": 0.13803089630388243,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 1.3877787807814457e-16
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=0.0",
+   "psnr_db": 29.61449285445429,
+   "gain_high_band": 0.7247786328568403,
+   "halo_fraction": 0.0028721788194444446,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.11111111111111142
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=0.25",
+   "psnr_db": 29.6296849285962,
+   "gain_high_band": 0.5929673043711488,
+   "halo_fraction": 0.0010123697916666666,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.09563124934859017
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=0.5",
+   "psnr_db": 29.43912641853698,
+   "gain_high_band": 0.4965380413965191,
+   "halo_fraction": 0.00035807291666666664,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.08215264609023776
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=1.0",
+   "psnr_db": 28.874890889614303,
+   "gain_high_band": 0.3602654499112077,
+   "halo_fraction": 1.5190972222222222e-05,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.05939840554309073
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=2.0",
+   "psnr_db": 27.792328412484135,
+   "gain_high_band": 0.2093844505484053,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.024430113815640118
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 1, \u03ba=4.0",
+   "psnr_db": 26.366295911828036,
+   "gain_high_band": 0.09475788928704727,
+   "halo_fraction": 1.0850694444444444e-06,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 8.326672684688675e-16
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=0.25",
+   "psnr_db": 29.659715823840372,
+   "gain_high_band": 0.6220549903593853,
+   "halo_fraction": 0.001427951388888889,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.10221297598659974
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=0.5",
+   "psnr_db": 29.54734082461945,
+   "gain_high_band": 0.5452014922772053,
+   "halo_fraction": 0.0008930121527777777,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.09448461675741109
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=1.0",
+   "psnr_db": 29.19255631859223,
+   "gain_high_band": 0.4338149324881328,
+   "halo_fraction": 0.0004025607638888889,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.08144729308514231
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=2.0",
+   "psnr_db": 28.514008750047275,
+   "gain_high_band": 0.2978432821794958,
+   "halo_fraction": 0.00014539930555555554,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.0613444397317943
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=4.0",
+   "psnr_db": 27.596602045925614,
+   "gain_high_band": 0.16909035868134367,
+   "halo_fraction": 0.00011610243055555556,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.03962436264378269
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=16.0",
+   "psnr_db": 25.626123105414603,
+   "gain_high_band": 0.02896509898998439,
+   "halo_fraction": 0.0003352864583333333,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.0377846921345934
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.5,
+   "variant": "order 2, \u03ba=64.0",
+   "psnr_db": 23.73184716690244,
+   "gain_high_band": 0.0023809659229888803,
+   "halo_fraction": 0.0032508680555555555,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.03508017851461889
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "conventional",
+   "psnr_db": 25.449690729701405,
+   "gain_high_band": 0.17922612321320866,
+   "halo_fraction": 0.0,
+   "step_overshoot": 2.220446049250313e-16,
+   "midtone_step_overshoot": 5.551115123125783e-16
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=0.0",
+   "psnr_db": 27.292144416287112,
+   "gain_high_band": 0.719595224472915,
+   "halo_fraction": 0.0028776041666666668,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.16393360060149548
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=0.25",
+   "psnr_db": 27.226452247254787,
+   "gain_high_band": 0.5748447009465766,
+   "halo_fraction": 0.0009016927083333333,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.1211260891593552
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=0.5",
+   "psnr_db": 27.003742679253907,
+   "gain_high_band": 0.4677335804309717,
+   "halo_fraction": 0.00020833333333333335,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.0883823282216223
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=1.0",
+   "psnr_db": 26.433845391005747,
+   "gain_high_band": 0.3220288710423964,
+   "halo_fraction": 1.0850694444444444e-06,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.04832366079485729
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=2.0",
+   "psnr_db": 25.428565502105485,
+   "gain_high_band": 0.1761324591380045,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.00024345510598003386
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 1, \u03ba=4.0",
+   "psnr_db": 24.122128581714293,
+   "gain_high_band": 0.07510446058744419,
+   "halo_fraction": 1.6276041666666666e-05,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 1.1102230246251565e-15
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=0.25",
+   "psnr_db": 27.264132622355376,
+   "gain_high_band": 0.6088924778090025,
+   "halo_fraction": 0.0014561631944444444,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.13066115561015065
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=0.5",
+   "psnr_db": 27.13298513317639,
+   "gain_high_band": 0.5253025224283817,
+   "halo_fraction": 0.000830078125,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.10548047833420936
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=1.0",
+   "psnr_db": 26.795935145234196,
+   "gain_high_band": 0.4051568582005817,
+   "halo_fraction": 0.0002897135416666667,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.07714377544074336
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=2.0",
+   "psnr_db": 26.195441834811504,
+   "gain_high_band": 0.2667797398385291,
+   "halo_fraction": 8.029513888888889e-05,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.04199976894074115
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=4.0",
+   "psnr_db": 25.398495894920178,
+   "gain_high_band": 0.14472326331460644,
+   "halo_fraction": 9.006076388888889e-05,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.04289464099945046
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=16.0",
+   "psnr_db": 23.594127889836386,
+   "gain_high_band": 0.022468454208304806,
+   "halo_fraction": 0.00033420138888888887,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.037192569257243624
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.37,
+   "variant": "order 2, \u03ba=64.0",
+   "psnr_db": 21.832974220986973,
+   "gain_high_band": 0.0017579329230796021,
+   "halo_fraction": 0.0035188802083333335,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.03451513036041645
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "conventional",
+   "psnr_db": 23.291856844296465,
+   "gain_high_band": 0.1776380848749001,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.0
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=0.0",
+   "psnr_db": 24.99227226562082,
+   "gain_high_band": 0.7326363934373514,
+   "halo_fraction": 0.0031141493055555558,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.16475001996487743
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=0.25",
+   "psnr_db": 24.94831279680982,
+   "gain_high_band": 0.5989403316827366,
+   "halo_fraction": 0.0011143663194444445,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.12186242725504352
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=0.5",
+   "psnr_db": 24.766872026529256,
+   "gain_high_band": 0.4941659100510919,
+   "halo_fraction": 0.00028103298611111113,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.08889915790137677
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=1.0",
+   "psnr_db": 24.28174664289029,
+   "gain_high_band": 0.3440143269367812,
+   "halo_fraction": 1.0850694444444444e-06,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.047696913752194044
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=2.0",
+   "psnr_db": 23.40440543897025,
+   "gain_high_band": 0.1913917249544936,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.003412643858413667
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 1, \u03ba=4.0",
+   "psnr_db": 22.25193865182943,
+   "gain_high_band": 0.08348538005104085,
+   "halo_fraction": 7.921006944444444e-05,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 1.1102230246251565e-15
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=0.25",
+   "psnr_db": 24.977786691821827,
+   "gain_high_band": 0.6313058296098943,
+   "halo_fraction": 0.0016753472222222222,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.13083347812262225
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=0.5",
+   "psnr_db": 24.870273889867633,
+   "gain_high_band": 0.5507258879122063,
+   "halo_fraction": 0.0009874131944444444,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.10510756952015839
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=1.0",
+   "psnr_db": 24.578716706268406,
+   "gain_high_band": 0.42886936391102237,
+   "halo_fraction": 0.0003515625,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.07503895724244106
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=2.0",
+   "psnr_db": 24.037377639637782,
+   "gain_high_band": 0.2829536381749574,
+   "halo_fraction": 0.00014973958333333332,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.04758707821020864
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=4.0",
+   "psnr_db": 23.302615491359518,
+   "gain_high_band": 0.1544653750958611,
+   "halo_fraction": 0.00016927083333333334,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.041190455362100364
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=16.0",
+   "psnr_db": 21.659833251485864,
+   "gain_high_band": 0.02452933423219322,
+   "halo_fraction": 0.0005045572916666667,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.03592974874259469
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.25,
+   "variant": "order 2, \u03ba=64.0",
+   "psnr_db": 20.172052260153833,
+   "gain_high_band": 0.001996760871017759,
+   "halo_fraction": 0.008426649305555556,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.03485647420629956
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "conventional",
+   "psnr_db": 20.07502864410415,
+   "gain_high_band": 0.16540820314588617,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.0
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=0.0",
+   "psnr_db": 21.2904637157856,
+   "gain_high_band": 0.7064340942333929,
+   "halo_fraction": 0.0028483072916666665,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.1702642308431953
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=0.25",
+   "psnr_db": 21.251106778590845,
+   "gain_high_band": 0.55481937904947,
+   "halo_fraction": 0.001279296875,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.12389557484226003
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=0.5",
+   "psnr_db": 21.104056151879803,
+   "gain_high_band": 0.44507330822697155,
+   "halo_fraction": 0.0003656684027777778,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.09304425288945263
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=1.0",
+   "psnr_db": 20.724692242540517,
+   "gain_high_band": 0.30117902536134616,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.046810584040182936
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=2.0",
+   "psnr_db": 20.055254098443307,
+   "gain_high_band": 0.16184153895726633,
+   "halo_fraction": 0.0,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 5.551115123125783e-16
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 1, \u03ba=4.0",
+   "psnr_db": 19.161146468882976,
+   "gain_high_band": 0.06763161058898019,
+   "halo_fraction": 0.0001247829861111111,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.0
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=0.25",
+   "psnr_db": 21.272332461784544,
+   "gain_high_band": 0.5867216141872399,
+   "halo_fraction": 0.0017469618055555556,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.13337806709332892
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=0.5",
+   "psnr_db": 21.177207290487367,
+   "gain_high_band": 0.49769092934959364,
+   "halo_fraction": 0.0011187065972222223,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.11026878209178832
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=1.0",
+   "psnr_db": 20.933435367342916,
+   "gain_high_band": 0.3754457260576715,
+   "halo_fraction": 0.00040364583333333333,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.07612621389632035
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=2.0",
+   "psnr_db": 20.513109258499057,
+   "gain_high_band": 0.24112097157136433,
+   "halo_fraction": 0.000126953125,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.042884696635930454
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=4.0",
+   "psnr_db": 19.97539322693456,
+   "gain_high_band": 0.1276896659113449,
+   "halo_fraction": 0.00019097222222222223,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.043323231170520345
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=16.0",
+   "psnr_db": 18.773442314416904,
+   "gain_high_band": 0.018899360597171476,
+   "halo_fraction": 0.001437717013888889,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.036940881603625964
+  },
+  {
+   "mode": "BILINEAR",
+   "scale": 0.125,
+   "variant": "order 2, \u03ba=64.0",
+   "psnr_db": 17.50905039066283,
+   "gain_high_band": 0.0013921877367389808,
+   "halo_fraction": 0.013582899305555556,
+   "step_overshoot": 0.0,
+   "midtone_step_overshoot": 0.03536005941299297
+  }
+ ]
+}

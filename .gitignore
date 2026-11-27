@@ -1,3 +1,5 @@
+lossymgaug/_version.py
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +223,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Direnv
+.env.local
+
+# Local data and regenerable per-image results
+/data/
+/results/imagenette/

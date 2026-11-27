@@ -1,0 +1,5 @@
+reference: CIFARGS grey.py, sha256 456d1f6841e181921d8dbb5ed6b8247f47ef76ce1d153c875c6f95a9db1b2ba9
+decoded 8-bit levels, max |difference|: 1.110e-16
+RGB triples compared: 16777216
+mismatching triples: 0 (largest difference 0 levels)
+mismatching triples on CUDA: 0
