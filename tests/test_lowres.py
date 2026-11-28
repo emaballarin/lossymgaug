@@ -49,8 +49,9 @@ def test_output_is_torchvision_resize_of_the_low_resolution_image(mode, shape, s
 @MODES
 @pytest.mark.parametrize("clip", [False, True], ids=["exact", "clip"])
 def test_reapplying_at_the_same_scale_changes_nothing(mode, clip):
-    once = simulate_low_resolution(_rand(SHAPE, 1), SCALE, mode, clip=clip)
-    torch.testing.assert_close(simulate_low_resolution(once, SCALE, mode, clip=clip), once, rtol=0, atol=1e-12)
+    once = simulate_low_resolution(_rand(SHAPE, 1), SCALE, mode, clip=clip, clip_output=False)
+    twice = simulate_low_resolution(once, SCALE, mode, clip=clip, clip_output=False)
+    torch.testing.assert_close(twice, once, rtol=0, atol=1e-12)
 
 
 @MODES
@@ -203,7 +204,7 @@ def test_clip_keeps_the_low_resolution_image_in_range_and_the_round_trip_exact(m
     assert (unclipped < 0).any() and (unclipped > top).any()
     low = unclipped.clamp(0, top)
 
-    out = simulate_low_resolution(x, SCALE, mode)
+    out = simulate_low_resolution(x, SCALE, mode, clip_output=False)
     expected = F.resize(low, [h, w], interpolation=mode, antialias=True)
     if dtype.is_floating_point:
         torch.testing.assert_close(out, expected, rtol=0, atol=1e-12)
@@ -248,7 +249,7 @@ def test_float32_round_trip_is_exact_to_float32_rounding_at_large_sides(mode):
     # there from the float64 ones, so D must be the inverse of the U applied.
     x = _rand((1, 1000, 1000), 18, torch.float32)
     scale = 0.95
-    out = simulate_low_resolution(x, scale, mode)
+    out = simulate_low_resolution(x, scale, mode, clip_output=False)
     d, _ = resampling_operators(1000, low_resolution_size(1000, scale), mode, dtype=torch.float32)
     low = (d @ x @ d.mT).clamp(0, 1)
     assert (d @ out @ d.mT - low).abs().max() < 2e-6
@@ -262,7 +263,7 @@ def test_clip_rejects_nan_pixels():
 
 
 def test_clip_also_clamps_at_scale_one():
-    x = _rand(SHAPE, 20, torch.float32) * 1.16 - 0.08  # inside the guard's 0.1 slack, outside [0, 1]
+    x = _rand(SHAPE, 20, torch.float32) * 1.16 - 0.08  # inside the guard's slack, outside [0, 1]
     assert x.amin() < 0 and x.amax() > 1
     assert torch.equal(simulate_low_resolution(x, 1.0), x.clamp(0, 1))
     assert torch.equal(simulate_low_resolution(x, 1.0, clip=False), x)
@@ -285,7 +286,7 @@ def test_resize_downscale_is_the_conventional_pipeline(mode, clip):
         assert (low < 0).any() and (low > 1).any()
     low = low.clamp(0, 1) if clip else low
     expected = F.resize(low, [h, w], interpolation=mode)
-    out = simulate_low_resolution(x, SCALE, mode, clip, downscale="resize")
+    out = simulate_low_resolution(x, SCALE, mode, clip, downscale="resize", clip_output=False)
     torch.testing.assert_close(out, expected, rtol=0, atol=1e-12)
 
 
@@ -334,14 +335,15 @@ def test_exact_downscale_recovers_the_small_image_under_smoothing():
     x = _rand(SHAPE, 22)
     h, w = SHAPE[-2:]
     lh, lw = low_resolution_size(h, SCALE), low_resolution_size(w, SCALE)
-    out = simulate_low_resolution(x, SCALE, smoothing=1.0)
+    out = simulate_low_resolution(x, SCALE, smoothing=1.0, clip_output=False)
     smooth_h, _ = resampling_operators(h, lh, smoothing=1.0)
     smooth_w, _ = resampling_operators(w, lw, smoothing=1.0)
     exact_h, _ = resampling_operators(h, lh)
     exact_w, _ = resampling_operators(w, lw)
     small = (smooth_h @ x @ smooth_w.mT).clamp(0, 1)
     torch.testing.assert_close(exact_h @ out @ exact_w.mT, small, rtol=0, atol=1e-12)
-    assert (simulate_low_resolution(out, SCALE, smoothing=1.0) - out).abs().max() > 1e-3  # no longer idempotent
+    again = simulate_low_resolution(out, SCALE, smoothing=1.0, clip_output=False)
+    assert (again - out).abs().max() > 1e-3  # no longer idempotent
 
 
 @pytest.mark.parametrize("options", [{"downscale": "resize"}, {"smoothing": 0.5}], ids=["resize", "smoothing"])
@@ -373,11 +375,11 @@ def test_value_range_clamps_normalised_images_and_skips_the_guard(value_range, p
     if per_channel:
         assert all((unclipped[..., c, :, :] > highs[c]).any() for c in range(3))
 
-    out = simulate_low_resolution(x, SCALE, value_range=value_range)
+    out = simulate_low_resolution(x, SCALE, value_range=value_range, clip_output=False)
     h, w = x.shape[-2:]
     expected = F.resize(low, [h, w], interpolation=InterpolationMode.BICUBIC, antialias=True)
     torch.testing.assert_close(out, expected, rtol=0, atol=1e-12)
-    assert torch.equal(SimulateLowResolution(SCALE, value_range=value_range)(x), out)
+    assert torch.equal(SimulateLowResolution(SCALE, value_range=value_range, clip_output=False)(x), out)
 
 
 def test_default_guard_admits_a_resize_overshoot_and_rejects_beyond_a_fifth():
@@ -476,3 +478,69 @@ def test_every_spelling_of_value_range_gives_the_same_bounds(given, spelled_out)
     assert torch.equal(
         simulate_low_resolution(x, SCALE, value_range=given), simulate_low_resolution(x, SCALE, value_range=spelled_out)
     )
+
+
+# Hard 0/1 edges: the BICUBIC upscale of the clamped small image leaves [0, 1] (by 0.04 below, 0.09 above).
+def _hard_edges(dtype=torch.float64):
+    return (_rand(SHAPE, 27) > 0.5).to(dtype)
+
+
+@pytest.mark.parametrize("dtype", [torch.float64, torch.float32])
+def test_clip_output_clamps_the_bicubic_overshoot_and_clip_false_clamps_nothing(dtype):
+    x = _hard_edges(dtype)
+    unclamped = simulate_low_resolution(x, SCALE, clip_output=False)
+    assert unclamped.amin() < -0.03 and unclamped.amax() > 1.05, "the clamp must bite"
+    assert torch.equal(simulate_low_resolution(x, SCALE), unclamped.clamp(0, 1))
+    free = simulate_low_resolution(x, SCALE, clip=False)
+    assert free.amin() < 0 and free.amax() > 1
+
+
+@pytest.mark.parametrize("mode", [InterpolationMode.BILINEAR, InterpolationMode.NEAREST_EXACT], ids=lambda m: m.name)
+def test_clip_output_changes_nothing_without_negative_lobes_and_keeps_idempotency(mode):
+    x = _hard_edges()
+    out = simulate_low_resolution(x, SCALE, mode)
+    assert torch.equal(out, simulate_low_resolution(x, SCALE, mode, clip_output=False))
+    torch.testing.assert_close(simulate_low_resolution(out, SCALE, mode), out, rtol=0, atol=1e-12)
+
+
+@pytest.mark.parametrize(
+    ("value_range", "per_channel"),
+    [((NORMALISED_LOWS, NORMALISED_HIGHS), True), ((min(NORMALISED_LOWS), max(NORMALISED_HIGHS)), False)],
+    ids=["per-channel", "scalar"],
+)
+def test_clip_output_clamps_to_value_range(value_range, per_channel):
+    x = v2.Normalize(IMAGENET_MEAN, IMAGENET_STD)(_hard_edges())
+    lows, highs = (torch.tensor(b, dtype=torch.float64).reshape(-1, 1, 1) for b in value_range)
+    unclamped = simulate_low_resolution(x, SCALE, value_range=value_range, clip_output=False)
+    assert ((unclamped < lows) | (unclamped > highs)).any(), "the clamp must bite"
+    if per_channel:
+        assert all((unclamped[c] > highs[c]).any() for c in range(3))
+    expected = torch.maximum(torch.minimum(unclamped, highs), lows)
+    assert torch.equal(simulate_low_resolution(x, SCALE, value_range=value_range), expected)
+
+
+def test_clip_output_changes_integer_outputs_only_through_value_range():
+    x = (_hard_edges() * 255).to(torch.uint8)
+    assert torch.equal(simulate_low_resolution(x, SCALE), simulate_low_resolution(x, SCALE, clip_output=False))
+    unclamped = simulate_low_resolution(x, SCALE, value_range=(16, 235), clip_output=False)
+    assert unclamped.amin() < 16 and unclamped.amax() > 235, "the clamp must bite"
+    assert torch.equal(simulate_low_resolution(x, SCALE, value_range=(16, 235)), unclamped.clamp(16, 235))
+
+
+def test_transform_passes_clip_output_to_the_functional():
+    x = _hard_edges(torch.float32)
+    expected = simulate_low_resolution(x, SCALE, clip_output=False)
+    assert not torch.equal(expected, simulate_low_resolution(x, SCALE)), "the option must matter here"
+    assert torch.equal(SimulateLowResolution(SCALE, clip_output=False)(x), expected)
+    assert torch.equal(SimulateLowResolution(SCALE)(x), simulate_low_resolution(x, SCALE))
+
+
+def test_default_output_passes_the_range_guard_of_a_following_transform():
+    # 3-pixel 0/1 blocks at 32 px: the unclamped BICUBIC output overshoots by 0.24, beyond the guard's 0.2.
+    x = (_rand((1, 11, 11), 17) > 0.5).double().repeat_interleave(3, -2).repeat_interleave(3, -1)[..., :32, :32]
+    unclamped = simulate_low_resolution(x, SCALE, clip_output=False)
+    with pytest.raises(ValueError, match="value_range"):
+        simulate_low_resolution(unclamped, SCALE)
+    out = simulate_low_resolution(x, SCALE)
+    assert out.amin() >= 0 and out.amax() <= 1
+    simulate_low_resolution(out, SCALE)

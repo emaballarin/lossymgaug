@@ -93,6 +93,9 @@ trip) and 5 levels (idempotency).
   to the small image.
 - Applying the augmentation twice at the same scale gives the same result as
   applying it once, with or without `clip`.
+- (Since 28/11/2026 both hold for the unclamped output only: with the default
+  `clip_output`, `BICUBIC` outputs are clamped and both become approximate,
+  §Output clamp.)
 - With `clip=False`, `P = UD` is the orthogonal projector onto `range(U)`:
   symmetric, with `‖P‖₂ = 1`. The 2D operator is the Kronecker product of the
   per-axis ones, so it is the 2D orthogonal projector too.
@@ -159,11 +162,12 @@ Implementation notes:
 
 API:
 
-- `SimulateLowResolution(scale, interpolation=BICUBIC, clip=True, *, downscale="least_squares", smoothing=0.0, value_range=None)`,
-  a `v2.Transform` (`value_range` since session 2). `scale` is a float or a
+- `SimulateLowResolution(scale, interpolation=BICUBIC, clip=True, *, downscale="least_squares", smoothing=0.0, value_range=None, clip_output=True)`,
+  a `v2.Transform` (`value_range` since session 2, `clip_output` since
+  28/11/2026). `scale` is a float or a
   `(min, max)` range, drawn uniformly in float64 from torch's global RNG, as
   every v2 transform does, or given per call (`t(x, scale=s)`, session 2).
-- `simulate_low_resolution(inpt, scale, interpolation, clip, *, downscale, smoothing, value_range)`,
+- `simulate_low_resolution(inpt, scale, interpolation, clip, *, downscale, smoothing, value_range, clip_output)`,
   the functional.
 - `resampling_operators(size, low, interpolation, *, smoothing)` returns
   `(D, U)`.
@@ -176,7 +180,8 @@ Behaviour:
 - Images and videos (tensor, `tv_tensors.Image`, `tv_tensors.Video`, PIL
   `L`/`RGB`) are degraded. Masks, boxes and keypoints pass through.
 - Inputs of shape `(..., C, H, W)` with any `C` are processed plane by plane.
-- Floating outputs are not clamped (same as torchvision `resize`). uint8 and
+- Floating outputs are not clamped (same as torchvision `resize`; until
+  28/11/2026, now `clip_output=False`, §Output clamp). uint8 and
   uint16 outputs are rounded and clamped. The operation is differentiable.
 
 ## Results (`experiments/compare.py` → `results/compare.md`, `results/compare.json`, `results/crops.png`)
@@ -996,3 +1001,170 @@ dependency floors are checked statically only (no run on Python 3.10/3.11,
 torch 2.6 or torchvision 0.21; CI builds without testing); Gemfury's
 `public=true` and the PyPI trusted publisher are unverified; the workflow
 grants `contents: write` on every push, as `jrmt` does.
+
+## Output clamp: `clip_output` (28/11/2026, 01:41)
+
+Request: wherever a transform's output can leave `[0, 1]`, add an option
+clamping it there, on by default.
+
+Where outputs can leave the range (checked in the code): only the floating
+output of `SimulateLowResolution`. `LowRankApproximation` already clamps its
+output with `clip` (default); the greyscale transforms stay in `[0, 1]` by
+construction; integer outputs are rounded and clamped. Among the
+interpolations, only `BICUBIC` has negative weights: `BILINEAR` and
+`NEAREST_EXACT` never leave the range of the small image.
+
+`experiments/output_clamp_probe.py` → `results/output_clamp_probe.md` and
+`.json`:
+
+- Worst case: the `BICUBIC` upscale of a small image in `[0, 1]` leaves it
+  by up to `2N + 2N²` (`N` the largest per-axis sum of negative weights):
+  0.281 at 224 px, scale 0.57 (sides 32, 224, 320; scales 0.01-0.99),
+  reached exactly by the extremal small image (1 where the product of the
+  two axis weights is positive).
+- A defect of the previous default: on 198 ImageNette val images (centre
+  320², float64), the unclamped default output left `[0, 1]` by up to
+  0.110 / 0.120 / 0.123 / 0.175 / 0.137 / 0.201 at scales 0.9 / 0.75 / 0.5 /
+  0.37 / 0.25 / 0.125 (0.9 and 0.75 added after review 8). One
+  output at 0.125 exceeds the range guard's slack (0.2): feeding it to the
+  same transform, to `low_rank_approximation` or to
+  `rgb_to_luminance_grayscale` (their defaults) raised `ValueError`. A
+  pipeline of the package's own default transforms could therefore fail on
+  a rare image, and the stated idempotency failed there by raising.
+- What the clamp costs (`BICUBIC`; the other two interpolations are
+  unchanged, bit for bit): 0.92-1.50% of the pixels clamped, in 196-197 of
+  the 198 images; PSNR against the original +0.008 to +0.016 dB on
+  average, never lower on any image (clamping never moves a pixel away from
+  an original in range); consistency (the least-squares downscale of the
+  output against the clamped small image, on the low-resolution grid) from
+  exact to at most 0.106 (at scale 0.9; 0.053 at 0.125-0.5), whole-image
+  RMS 5.2e-4 to 1.3e-3; idempotency to at most 0.053 (at 0.125),
+  whole-image RMS 1.8e-4 to 7.8e-4. All are maxima over this grid of
+  scales and images, not bounds.
+  The same trade was already taken for `LowRankApproximation` (reapplying
+  with `clip` moves it by up to 0.040-0.068, RMS 0.0015-0.0051, §Session 2).
+- Synthetic hard edges (added after review 7, scales widened after review
+  8; 3 x 224² images of 0/1 noise and of 8-pixel 0/1 blocks, 10 seeds each,
+  scales 0.95 / 0.9 / 0.75 / 0.5 / 0.25 / 0.125) move further than the
+  photos: consistency up to 0.246 (noise at 0.95), idempotency up to 0.084
+  (blocks at 0.125). The ImageNette figures are therefore not general
+  bounds.
+
+Decision (maintainer, 28/11/2026): keyword-only `clip_output=True` on
+`simulate_low_resolution` and `SimulateLowResolution`. It acts only with
+`clip` (`clip=False` clamps nothing) and clamps to the same bounds
+(`[0, 1]`, `[0, max]` or `value_range`; a fixed `[0, 1]` would wreck
+normalised inputs given with `value_range`). Rejected alternative: making
+`clip` clamp the output as well. It needs no new parameter, but makes the
+previous `clip=True` behaviour unreachable, on which every recorded
+experiment rests (their halo and overshoot metrics are defined on
+unclamped floats).
+
+Consequences:
+
+- The exact properties (round trip `D U = I` on the output, idempotency)
+  now hold for the unclamped output: `clip=False`, `clip_output=False`, or
+  any `BILINEAR` / `NEAREST_EXACT` output. Docstrings, README and PROJECT
+  say so. κ = 0.6 was not adopted partly because it drops idempotency
+  (§ImageNette validation); with the default `clip_output`, κ = 0 now keeps
+  it only approximately under `BICUBIC` (0.053 on ImageNette, 0.084 on
+  synthetic edges), and only where the clamp bites, where κ = 0.6 loses it
+  everywhere. The main reasons (0.33-0.92 dB and half the fine detail)
+  stand.
+- Experiments: `compare.ours`, `smoothing_sweep` (order 1) and
+  `imagenette_validation` pass `clip_output=False`, so they reproduce the
+  recorded results; their `results/` were not regenerated.
+  `experiments/clip_output_equivalence.py` →
+  `results/clip_output_equivalence.txt`: 243 of 243 outputs are identical
+  in dtype, shape and bytes to the defaults at `f715e53` (3 interpolations
+  x scales 0.5, 0.37, 0.125, 1.0 x 4 option sets, on random and hard-edged
+  float64 inputs and a photo in float64, float32 and uint8, plus normalised
+  float64 inputs with `value_range`; the 60 rows at scale 1.0 and the 60
+  with `clip=False` never reach the clamp), and the new default differs
+  from the old one for `BICUBIC` on the photo (negative control). Not
+  covered: PIL and `tv_tensors` inputs, uint16, half precision, batches,
+  CUDA, row-block sides. Rerunning `compare.py` leaves every value of
+  `results/compare.json` unchanged except the 9 timings; `smoothing_sweep.py`
+  leaves 897 of 897 values unchanged. "(default)" in `results/compare.md`
+  names the defaults of 27/11/2026. `compare.py`'s timing rows time the
+  shipped default, which now includes the output clamp.
+- `cifar_grid.py` works on uint8 images: unaffected.
+- Tests: the tests of the previous exact contract under `clip` pass
+  `clip_output=False`: the round trip with clip, float32 large sides, the
+  conventional pipeline and `value_range` (twice), the seven failures
+  without it; and, after review 7, reapplying at the same scale and the exact
+  recovery under smoothing, which passed only because the clamp never bites
+  on their inputs (0 pixels; on the reapplying test's input it bites on 2
+  of 200 seeds, 1 pixel each, on the smoothing test's on none). Nine new tests: the clamp of the `BICUBIC`
+  overshoot (float64 and float32) and nothing clamped with `clip=False`;
+  no change and idempotency for `BILINEAR` and `NEAREST_EXACT`; clamping to
+  `value_range` (per channel and scalar); integer outputs changed only
+  through `value_range`; the transform forwarding the option and its
+  default; and the regression: a 32 px image of 3-pixel 0/1 blocks whose
+  unclamped output (overshoot 0.24) the guard rejects, while the default
+  output passes it. Six new mutants.
+- Verification on the final tree (28/11/2026, 02:13): 194 tests pass; ruff,
+  pyright and `pre-commit run --all-files` clean; the mutation check 94/94
+  caught in one full run (`results/mutation_check.txt`): 42 in `lowres.py`
+  (6 new), 14 in `grayscale.py`, 18 in `_common.py`, 20 in `lowrank.py`.
+  The regression test is among those catching the mutant that drops the
+  output clamp (the previous behaviour).
+- Fixed in passing: the docstring of `simulate_low_resolution` still gave
+  the guard's slack as 0.1 (0.2 since session 2), as did a test comment.
+- Pitfall found: the `minilit` venv held the published wheel
+  (`0.1.dev4+gf715e5375`, a build of `f715e53`) instead of the editable
+  install, so `python experiments/<name>.py` ran the published code;
+  experiments were run with `PYTHONPATH=.` (PROJECT.md, known pitfalls).
+- Kept as documented: `clip=False` ignores `clip_output` (no bounds are
+  known without `clip`, and the input may be normalised). The clamp runs in
+  the working dtype: a float16 output with `value_range=(0.1, 0.9)` can sit
+  at float16's rounding of a bound (0.0999756), not strictly inside it.
+
+### Review 7 (fresh context, 28/11/2026): the `clip_output` change
+
+No blocker; the reviewer reproduced the equivalence independently (972
+configurations bit-identical at `clip_output=False`, in its own uncommitted
+check; the worst case 0.28125
+reached by explicit small images, every quoted number matching
+`results/output_clamp_probe.md`, HEAD's tests failing exactly 7 times on the
+new code).
+
+| Finding                                                                                                                     | Outcome                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| README and PROJECT gave the ImageNette gap (0.053) as a general bound; synthetic hard edges reach 0.08 / 0.19 | fixed: scoped to ImageNette; synthetic hard edges measured by the probe and quoted (scales widened after review 8) |
+| NOTES §Design still said both exact properties hold with or without `clip`                                                  | fixed, with a session qualifier                                                                                           |
+| NOTES API signatures lacked `clip_output`                                                                                   | fixed                                                                                                                     |
+| NOTES gave the installed wheel as `0.1.dev3+g85a79ea7f`                                                                     | fixed: `0.1.dev4+gf715e5375` (dist-info `METADATA`)                                                                       |
+| Two tests asserted exact idempotency / recovery under the default, passing only because the clamp never bit on their inputs | fixed: `clip_output=False`                                                                                                |
+| The cited bit-identity check had no committed script                                                                        | fixed: `experiments/clip_output_equivalence.py` (243/243, negative control)                                               |
+| The probe's run command omitted `PYTHONPATH=.`; PROJECT and README said "with the package installed"                        | fixed                                                                                                                     |
+| The probe counted any `ValueError` as a guard rejection                                                                     | fixed: only the guard's message counts, others raise                                                                      |
+| The probe neither checked nor recorded the archive                                                                          | fixed: md5 checked; md5 and the SHA-256 of the image names recorded                                                       |
+| "0.20 on ImageNette" gave no subset size                                                                                    | fixed: "198 ImageNette val images"                                                                                        |
+| README called the measured configuration "the default"                                                                      | fixed: "measured before `clip_output`, i.e. with `clip_output=False`"                                                     |
+| `compare.py` timing rows now time the clamped default                                                                       | reported in §Output clamp; kept (they time the shipped default)                                                           |
+| `clip=False` silently ignores `clip_output=True`                                                                            | kept: documented                                                                                                          |
+| float16 outputs can sit at the dtype's rounding of a `value_range` bound                                                    | kept: documented in §Output clamp                                                                                         |
+
+### Review 8 (fresh context, 28/11/2026): the fixes after review 7
+
+No blocker. The reviewer recomputed the probe's worst case, synthetic rows
+and three ImageNette cells from scratch copies (identical), confirmed the
+negative control is real (a mutant ignoring `clip_output` gives 216/243 and
+exit 1), and found every quoted number matching the results files.
+
+| Finding | Outcome |
+| --- | --- |
+| `torch.equal` promotes dtypes and equates -0.0 with +0.0: a mutant returning float64 for float32 input still read 243/243 | fixed: dtype, shape and raw bytes compared; the comparator rejects a dtype change, -0.0 and a shape change |
+| "round trip by up to 0.21" exceeded at scales the probe did not measure (0.246 at 0.95) | fixed: synthetic scales widened to 0.95-0.125; 0.246 quoted, with the grid |
+| The ImageNette gaps had no scale range, and exceed 0.053 above 0.5 (0.106 at 0.9); the README example draws up to 0.75 | fixed: ImageNette scales widened to 0.9-0.125; figures quoted with the range, as maxima over the grid |
+| The equivalence script left a stale results file when the grids differ | fixed: the file is written (FAILED) before exiting 1 |
+| Its header mislabelled the `clip=False` rows | fixed: "clip_output=False wherever clip is on" |
+| Scale-1.0 rows cannot reach the clamp; the grid misses PIL, uint16, half precision, batches, CUDA, row blocks | reported in §Output clamp |
+| NOTES overstated the equivalence grid's dtypes | fixed |
+| Neither script recorded the package and torch it ran | fixed: both record `lossymgaug.__file__` / version and torch |
+| The worst case was a formula, never built | fixed: the probe builds the extremal small image (0.28125 reached) |
+| RMS figures are whole-image means; consistency is on the low-resolution grid | fixed: stated |
+| "0.20 ... past the 0.2" read as a contradiction | fixed: 0.201 |
+| "bites on 2 of 200 seeds" held for one of the two tests | fixed |
+| "972 configurations" is the reviewer's uncommitted check | fixed: stated |

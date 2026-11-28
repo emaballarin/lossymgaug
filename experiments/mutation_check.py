@@ -106,6 +106,30 @@ LOWRES_MUTANTS = {
         "            value_range=self.value_range,\n",
         "            value_range=None,\n",
     ),
+    "output clamp dropped": (
+        "    if opts.clip and opts.clip_output:\n        out = out.clamp(lowest, highest)\n",
+        "",
+    ),
+    "output clamped to [0, 1] whatever value_range": (
+        "        out = out.clamp(lowest, highest)\n",
+        "        out = out.clamp(0.0, 1.0)\n",
+    ),
+    "output clamp without clip": (
+        "if opts.clip and opts.clip_output:",
+        "if opts.clip_output:",
+    ),
+    "transform drops clip_output": (
+        "            clip_output=self.clip_output,\n",
+        "            clip_output=True,\n",
+    ),
+    "functional clip_output off by default": (
+        "    clip_output: bool = True,\n) -> torch.Tensor | PIL.Image.Image:",
+        "    clip_output: bool = False,\n) -> torch.Tensor | PIL.Image.Image:",
+    ),
+    "transform clip_output off by default": (
+        "        clip_output: bool = True,\n    ) -> None:",
+        "        clip_output: bool = False,\n    ) -> None:",
+    ),
     "row blocks never used": (
         "_BLOCK_MAX_FILL.get(down.device.type, _BLOCK_MAX_FILL_OTHER) * low * size:\n        return down\n",
         "-1:\n        return down\n",

@@ -11,9 +11,11 @@ An image of side ``size`` is reduced to side ``low`` and brought back to
   inverse: ``D x`` is the low-resolution image whose upscaling is closest to
   ``x`` in L2, i.e. the most faithful downscale there is for that upscaler.
 
-For floating outputs, exact up to rounding (float32: at most 1.5e-6, measured
-at 224-1080 px and scales up to 0.99 on CPU and CUDA; integer outputs add
-their own rounding, a few levels at saturated edges):
+For floating outputs left unclamped (``clip=False`` or ``clip_output=False``,
+and always with ``BILINEAR`` and ``NEAREST_EXACT``: see ``clip_output``
+below), exact up to rounding (float32: at most 1.5e-6, measured at 224-1080
+px and scales up to 0.99 on CPU and CUDA; integer outputs add their own
+rounding, a few levels at saturated edges):
 
 - ``D U = I``: downscaling the output with ``D`` returns the low-resolution
   image, so the upscale loses nothing with respect to it. This holds for any
@@ -35,6 +37,19 @@ floating images, ``[0, max]`` for integer ones, or an explicit ``value_range``
 (scalar or per-channel bounds, e.g. for normalised tensors). At saturated
 edges that leaves only the upscaler's own overshoot (6-7% for BICUBIC, none
 for BILINEAR), but mid-tone edges still ring.
+``clip_output=True`` (default; it acts only with ``clip``) then clamps the
+output to the same range, as a stored image would be: ``BICUBIC`` upscaling of
+a small image in range can overshoot it by up to 0.28 (the largest found, at
+224 px and scale 0.57; 0.201 on 198 ImageNette val images), beyond the 0.2
+that the range guard of a following transform admits. ``BILINEAR`` and
+``NEAREST_EXACT`` never leave the range, so it changes nothing for them. For
+``BICUBIC`` it never moves a pixel away from an original in range, but where
+it bites the exact properties above hold only approximately. Measured at
+scales 0.125-0.9 on 198 ImageNette val images (0.9-1.5% of the pixels
+clamped), reapplying the augmentation moves the output by up to 0.053 and the
+round trip misses the small image by up to 0.106; on synthetic 0/1 images
+(scales up to 0.95), by up to 0.084 and 0.246
+(``results/output_clamp_probe.md``).
 ``NEAREST_EXACT`` never rings but produces blocks. ``NOTES.md`` records the
 measurements and why no linear scheme can be consistent, smooth, alias-free
 and overshoot-free at once.
@@ -55,7 +70,8 @@ Two options trade those exact properties for less ringing:
   antialiased ``resize`` down (point sampling for ``NEAREST_EXACT``), then the
   same upscale, computed in floating point.
 
-Whatever the options, the output is torchvision's upscaling of a small image,
+Whatever the other options, the output left unclamped by ``clip_output`` is
+torchvision's upscaling of a small image,
 and the exact least-squares downscale (``resampling_operators`` with
 ``smoothing=0``) recovers that small image from it exactly; only the
 least-squares downscale with ``smoothing=0`` also produces the small image
@@ -174,9 +190,12 @@ class _Options(NamedTuple):
     downscale: str
     smoothing: float
     value_range: ValueRange | None
+    clip_output: bool
 
 
-def _check_options(interpolation: Any, clip: Any, downscale: Any, smoothing: Any, value_range: Any = None) -> _Options:
+def _check_options(
+    interpolation: Any, clip: Any, downscale: Any, smoothing: Any, value_range: Any = None, clip_output: Any = True
+) -> _Options:
     """Validate the user-facing settings together."""
     mode = _check_interpolation(interpolation)
     if downscale not in DOWNSCALES:
@@ -184,7 +203,9 @@ def _check_options(interpolation: Any, clip: Any, downscale: Any, smoothing: Any
     smoothing = _check_smoothing(smoothing)
     if downscale == "resize" and smoothing > 0.0:
         raise ValueError("smoothing applies to the least-squares downscale only, not to downscale='resize'.")
-    return _Options(mode, bool(clip), downscale, smoothing, check_value_range(value_range, bool(clip)))
+    return _Options(
+        mode, bool(clip), downscale, smoothing, check_value_range(value_range, bool(clip)), bool(clip_output)
+    )
 
 
 def low_resolution_size(size: int, scale: float) -> int:
@@ -406,6 +427,8 @@ def _simulate_tensor(image: torch.Tensor, scale: float, opts: _Options) -> torch
 
     flat = low.reshape(-1, 1, low_h, low_w)
     out = F.resize(flat, [height, width], interpolation=opts.mode, antialias=True).reshape(image.shape)
+    if opts.clip and opts.clip_output:
+        out = out.clamp(lowest, highest)
     return finish(out, dtype)
 
 
@@ -427,6 +450,7 @@ def simulate_low_resolution(
     downscale: Literal["least_squares", "resize"] = ...,
     smoothing: float = ...,
     value_range: Sequence[Any] | None = ...,
+    clip_output: bool = ...,
 ) -> torch.Tensor: ...
 
 
@@ -440,6 +464,7 @@ def simulate_low_resolution(
     downscale: Literal["least_squares", "resize"] = ...,
     smoothing: float = ...,
     value_range: Sequence[Any] | None = ...,
+    clip_output: bool = ...,
 ) -> PIL.Image.Image: ...
 
 
@@ -452,6 +477,7 @@ def simulate_low_resolution(
     downscale: Literal["least_squares", "resize"] = "least_squares",
     smoothing: float = 0.0,
     value_range: Sequence[Any] | None = None,
+    clip_output: bool = True,
 ) -> torch.Tensor | PIL.Image.Image:
     """Simulate an image upscaled from ``scale`` times its resolution, at unchanged size.
 
@@ -466,16 +492,20 @@ def simulate_low_resolution(
     or ``value_range=(low, high)`` in the input's own units, each bound a
     number or a per-channel sequence (e.g. the normalised range of each
     channel). Without ``value_range``, floating inputs outside ``[0, 1]`` by
-    more than 0.1 (typically normalised tensors) raise a ``ValueError``; the
+    more than 0.2 (typically normalised tensors) raise a ``ValueError``; the
     check is a heuristic (a normalised crop near the top of the range can pass
     it and be clamped), so pass ``value_range`` or ``clip=False`` for inputs
     not in ``[0, 1]``. With ``clip``, NaN pixels raise; without it, a NaN
     pixel spreads over its whole plane (over a wide band of it on large
     sides, where the downscale is stored as row blocks). ``clip=False`` gives the exact
     linear projection.
-    The floating output is not clamped, as in torchvision's ``resize``: the
-    upscaler's own overshoot remains. Integer outputs are rounded and clamped.
-    Differentiable for floating tensors.
+    ``clip_output`` (default) clamps the output to the same range too, when
+    ``clip`` is on (``clip=False`` clamps nothing): ``BICUBIC`` upscaling
+    overshoots even a small image in range (module docstring).
+    ``clip_output=False`` leaves the floating output unclamped, as
+    torchvision's ``resize`` does, keeping the exact round trip and
+    idempotency. Integer outputs are rounded and clamped either way.
+    Differentiable for floating tensors (no gradient through clamped pixels).
 
     ``downscale="resize"`` runs the conventional pipeline (torchvision's
     antialiased resize down, then up) instead of the least-squares downscale;
@@ -483,7 +513,7 @@ def simulate_low_resolution(
     Both are described in the module docstring.
     """
     scale = _check_scale(scale)
-    opts = _check_options(interpolation, clip, downscale, smoothing, value_range)
+    opts = _check_options(interpolation, clip, downscale, smoothing, value_range, clip_output)
     return dispatch(
         inpt,
         lambda t: _simulate_tensor(t, scale, opts),
@@ -531,6 +561,11 @@ class SimulateLowResolution(GivenParamsTransform):
             units, each a number or a per-channel sequence; ``None``
             (default) means ``[0, 1]`` for floating and ``[0, max]`` for
             integer images.
+        clip_output: With ``clip``, also clamp the output to the same range
+            (default): ``BICUBIC`` upscaling overshoots it. ``False`` keeps
+            torchvision's unclamped floating output and the exact round
+            trip; it changes nothing for ``BILINEAR``, ``NEAREST_EXACT`` or
+            integer images without ``value_range``.
     """
 
     def __init__(
@@ -542,6 +577,7 @@ class SimulateLowResolution(GivenParamsTransform):
         downscale: Literal["least_squares", "resize"] = "least_squares",
         smoothing: float = 0.0,
         value_range: Sequence[Any] | None = None,
+        clip_output: bool = True,
     ) -> None:
         super().__init__()
         if isinstance(scale, Sequence) and not isinstance(scale, str):
@@ -553,12 +589,13 @@ class SimulateLowResolution(GivenParamsTransform):
         if low > high:
             raise ValueError(f"scale range must satisfy min <= max, got {(low, high)}.")
         self.scale = (low, high)
-        opts = _check_options(interpolation, clip, downscale, smoothing, value_range)
+        opts = _check_options(interpolation, clip, downscale, smoothing, value_range, clip_output)
         self.interpolation = opts.mode
         self.clip = opts.clip
         self.downscale = opts.downscale
         self.smoothing = opts.smoothing
         self.value_range = opts.value_range
+        self.clip_output = opts.clip_output
 
     def draw_params(self, flat_inputs: list[Any]) -> dict[str, Any]:
         """Draw the scale shared by every input of the sample."""
@@ -586,4 +623,5 @@ class SimulateLowResolution(GivenParamsTransform):
             downscale=self.downscale,  # type: ignore[arg-type]
             smoothing=self.smoothing,
             value_range=self.value_range,
+            clip_output=self.clip_output,
         )

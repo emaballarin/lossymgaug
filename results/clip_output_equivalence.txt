@@ -1,0 +1,5 @@
+old: {'file': '/tmp/tmp1z0eso7x/old/lossymgaug/__init__.py', 'version': 'f715e53 (git archive; its _version.py copied from the working tree)', 'torch': '2.16.0.dev20261102+cu134'}
+new: {'file': '/home/emaballarin/repositories/lossymgaug/lossymgaug/__init__.py', 'version': '0.1.dev2+g2b4d9930f.d20261127', 'torch': '2.16.0.dev20261102+cu134'}
+Working tree with clip_output=False wherever clip is on, against the defaults at f715e53:
+243/243 outputs bit-identical (dtype, shape and bytes)
+negative control (new default differs from the old one, BICUBIC photo at 0.37): True

@@ -45,23 +45,34 @@ image = torch.rand(3, 224, 224)
 low = SimulateLowResolution((0.2, 0.6))(image, scale=0.3)
 ```
 
-### `SimulateLowResolution(scale, interpolation=BICUBIC, clip=True, *, downscale="least_squares", smoothing=0.0, value_range=None)`
+### `SimulateLowResolution(scale, interpolation=BICUBIC, clip=True, *, downscale="least_squares", smoothing=0.0, value_range=None, clip_output=True)`
 
 - The small image is `D x` with `D = U⁺`, the least-squares inverse of
   torchvision's upscaler `U` (`BICUBIC`, `BILINEAR` or `NEAREST_EXACT`);
-  the output is `U` of it. Downscaling the output with `D` returns the
-  small image exactly, and applying the transform twice equals applying it
-  once.
+  the output is `U` of it. For the unclamped output (below), downscaling
+  it with `D` returns the small image exactly, and applying the transform
+  twice equals applying it once.
 - `clip` clamps the small image to the valid range (`[0, 1]`,
   `[0, max]`, or `value_range`, scalar or per channel). Floating inputs
   more than 0.2 outside `[0, 1]` raise unless `value_range` or
   `clip=False` is given (typically normalised tensors).
+- `clip_output` (default; it acts only with `clip`) also clamps the output
+  to that range: `BICUBIC` upscaling overshoots even a small image in
+  range, by up to 0.28 (0.201 on 198 ImageNette val images, past the 0.2
+  that a following transform's range check admits). Where it bites
+  (`BICUBIC` only) the two exact properties above become approximate:
+  measured at scales 0.125-0.9 on those images (0.9-1.5% of the pixels
+  clamped), reapplying moves the output by up to 0.053 and the round trip
+  misses the small image by up to 0.106; on synthetic 0/1 images (scales up
+  to 0.95), by up to 0.084 and 0.246 ([`results/output_clamp_probe.md`](./results/output_clamp_probe.md)).
+  `clip_output=False` keeps them exact.
 - `smoothing=κ` trades the exact properties for less ringing.
   `downscale="resize"` is the conventional pipeline (antialiased resize
   down and up), for comparison.
 - Large sides use a banded build and a row-block form of `D`.
 
-On ImageNette val (3,925 images), the default beats the conventional
+On ImageNette val (3,925 images, measured before `clip_output`, i.e. with
+`clip_output=False`), the default beats the conventional
 bicubic pipeline by +0.37 to +1.05 dB PSNR and keeps about twice its fine
 detail, with more ringing at mid-tone edges (11-16% against 7-8%). With
 `smoothing=0.6` it rings less than the conventional pipeline at every
@@ -100,5 +111,5 @@ pre-commit run --all-files
 ```
 
 `experiments/` holds the scripts behind every number in `NOTES.md`; they
-run from the repo root with the package installed, and their outputs are
-in `results/`.
+run from the repo root with `PYTHONPATH=.` (an installed copy may be an
+older release), and their outputs are in `results/`.

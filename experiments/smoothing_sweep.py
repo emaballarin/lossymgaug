@@ -51,7 +51,8 @@ def pipeline(mode: IM, kappa: float, order: int):
     def run(x, scale):
         lh, lw = _sizes(x, scale)
         if order == 1:
-            return simulate_low_resolution(x, scale, mode, smoothing=kappa), None, None
+            # Unclamped output, as order 2 below and as ``compare.ours``.
+            return simulate_low_resolution(x, scale, mode, smoothing=kappa, clip_output=False), None, None
         _, up_h = resampling_operators(x.shape[-2], lh, mode)
         _, up_w = resampling_operators(x.shape[-1], lw, mode)
         low = (regularised_down(up_h, kappa, order) @ x @ regularised_down(up_w, kappa, order).mT).clamp(0, 1)

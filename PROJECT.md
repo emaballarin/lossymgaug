@@ -40,8 +40,9 @@ lossymgaug/_version.py` (the global config does not respect `.gitignore`,
   so a plain `ruff check .` also lints the generated version file).
 - Types: `pyright --pythonpath "$(which python)" lossymgaug` with the venv
   active.
-- Experiments: `python experiments/<name>.py` from the repo root, with the
-  package installed (or `PYTHONPATH=.`); the ImageNette ones need `data/imagenette2-320.tgz`
+- Experiments: `PYTHONPATH=. python experiments/<name>.py` from the repo
+  root (an installed copy may be a published wheel; see Known pitfalls);
+  the ImageNette ones need `data/imagenette2-320.tgz`
   (`https://bucket.ballarin.cc/data/imagenette/imagenette2-320.tgz`, md5
   `3df6f0d01a2c9592104656642f5e78a3`; the bucket's CDN refuses default
   user agents).
@@ -69,10 +70,18 @@ lossymgaug/_version.py` (the global config does not respect `.gitignore`,
 - Operators cached while inside `torch.inference_mode` break later
   autograd: they are built inside `torch.inference_mode(False)`.
 - `torch.clamp` passes no gradient at exactly its bounds.
+- `python experiments/<name>.py` imports the installed `lossymgaug`, which
+  may be a published wheel rather than the working tree: run experiments
+  with `PYTHONPATH=.` (pytest already puts the repo root first).
 - The range guard (slack 0.2) cannot detect normalisation on small crops;
   `value_range` (or `check_range=False` for greyscale) is the reliable path.
 - Idempotency: the low-resolution transform is idempotent at
-  `smoothing=0`, with or without `clip`, and not with any `smoothing > 0`;
+  `smoothing=0` while its output is unclamped (`clip=False` or
+  `clip_output=False`; always with `BILINEAR` and `NEAREST_EXACT`), only
+  approximately with the default `clip_output` and `BICUBIC` (reapplying
+  moved the output by up to 0.053 on ImageNette and 0.084 on synthetic 0/1
+  images, at the scales measured: `results/output_clamp_probe.md`), and not
+  with any `smoothing > 0`;
   the low-rank transform only at a fixed rank and without `clip` (an
   `energy` target picks a smaller rank on its own output).
 

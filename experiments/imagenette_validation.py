@@ -108,7 +108,8 @@ def cell_variants(variants: dict, mode: IM, scale: float) -> list[str]:
 def image_rows(x: torch.Tensor, variants: dict) -> list[dict]:
     """Metrics of every (mode, scale, variant) cell for one image; variants map names to a κ or {cell: κ}.
 
-    Ours is ``simulate_low_resolution`` with ``clip`` (the default) and the variant's smoothing, exactly what
+    Ours is ``simulate_low_resolution`` with ``clip`` (the default), the output unclamped (``clip_output=False``,
+    as recorded before the option existed) and the variant's smoothing, exactly what
     ``compare.ours(mode, clip=True, smoothing=κ)`` returns first; the halo bounds of the original are computed once
     per scale.
     """
@@ -120,7 +121,8 @@ def image_rows(x: torch.Tensor, variants: dict) -> list[dict]:
         for mode in MODES:
             outputs = {"conventional": conventional(mode)(x, scale)[0]}
             for name in cell_variants(variants, mode, scale)[1:]:
-                outputs[name] = simulate_low_resolution(x, scale, mode, smoothing=kappa_of(variants, name, mode, scale))
+                kappa = kappa_of(variants, name, mode, scale)
+                outputs[name] = simulate_low_resolution(x, scale, mode, smoothing=kappa, clip_output=False)
             for name, out in outputs.items():
                 rows.append({
                     "mode": mode.name,

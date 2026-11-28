@@ -35,7 +35,11 @@ def _sizes(x: torch.Tensor, scale: float) -> list[int]:
 
 
 def ours(mode: IM, clip: bool, smoothing: float = 0.0) -> Pipeline:
-    """Least-squares downscale (optionally smoothed, clipped to [0, 1]) + torchvision upscale (this module)."""
+    """Least-squares downscale (optionally smoothed, clipped to [0, 1]) + torchvision upscale (this module).
+
+    The output is left unclamped (``clip_output=False``, the behaviour of every recorded result, which predates the
+    option): the halo and overshoot metrics are defined on unclamped floats.
+    """
 
     def run(x, scale):
         lh, lw = _sizes(x, scale)
@@ -46,7 +50,7 @@ def ours(mode: IM, clip: bool, smoothing: float = 0.0) -> Pipeline:
             return d_h @ t @ d_w.mT
 
         low = down(x).clamp(0, 1) if clip else down(x)
-        return simulate_low_resolution(x, scale, mode, clip=clip, smoothing=smoothing), low, down
+        return simulate_low_resolution(x, scale, mode, clip=clip, smoothing=smoothing, clip_output=False), low, down
 
     return run
 
@@ -69,6 +73,7 @@ def resize_pair(down_mode: IM | str, up_mode: IM) -> Pipeline:
 
 
 METHODS: dict[str, Pipeline] = {
+    # "(default)": the defaults when the results were recorded (27/11/2026), before ``clip_output`` existed.
     "LS + bicubic, clip (default)": ours(IM.BICUBIC, clip=True),
     "LS + bicubic, exact": ours(IM.BICUBIC, clip=False),
     "LS + bicubic, clip, smoothing 0.5": ours(IM.BICUBIC, clip=True, smoothing=0.5),
