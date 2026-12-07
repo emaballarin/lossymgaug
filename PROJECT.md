@@ -43,7 +43,7 @@ lossymgaug/_version.py` (the global config does not respect `.gitignore`,
 - Experiments: `PYTHONPATH=. python experiments/<name>.py` from the repo
   root (an installed copy may be a published wheel; see Known pitfalls);
   the ImageNette ones need `data/imagenette2-320.tgz`
-  (`https://bucket.ballarin.cc/data/imagenette/imagenette2-320.tgz`, md5
+  (`https://data.ballarin.cc/imagenette/imagenette2-320.tgz`, md5
   `3df6f0d01a2c9592104656642f5e78a3`; the bucket's CDN refuses default
   user agents).
 

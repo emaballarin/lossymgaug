@@ -540,7 +540,7 @@ below left all 80 deterministic rows bit-identical.
 - Greyscale transform: two classes mirroring torchvision's `Grayscale` and
   `RandomGrayscale`, with the CIFARGS linear-light luminance.
 - Multi-image validation on ImageNette (`data/imagenette2-320.tgz`, from
-  `https://bucket.ballarin.cc/data/imagenette/imagenette2-320.tgz`; md5
+  `https://data.ballarin.cc/imagenette/imagenette2-320.tgz`; md5
   `3df6f0d01a2c9592104656642f5e78a3`, torchvision's canonical value).
 
 ### Clip guard probe (`experiments/clip_guard_probe.py` → `results/clip_guard_probe.md`)
